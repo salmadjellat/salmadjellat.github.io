@@ -101,3 +101,11 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Aviso de cierre de Navidad: se muestra hasta el 3 de enero de 2027 y desaparece solo el 4 */
+(function(){try{var fin=new Date(2027,0,4,0,0,0);if(new Date()>=fin)return;
+ function poner(){if(document.getElementById('aviso-navidad'))return;var d=document.createElement('div');d.id='aviso-navidad';d.setAttribute('role','note');
+  d.style.cssText='background:#6F4A30;color:#fff;text-align:center;font-size:15px;line-height:1.4;padding:9px 16px;position:relative;z-index:50';
+  d.innerHTML='🎄 <b>Cierre por Navidad:</b> del 24 de diciembre al 3 de enero no hay sesiones. Retomamos el <b>lunes 4 de enero</b>.';
+  document.body.insertBefore(d,document.body.firstChild)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner()}catch(e){}})();
