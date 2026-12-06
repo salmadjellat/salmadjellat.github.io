@@ -417,3 +417,11 @@ footer.site a:hover{text-decoration:underline}
 .btn.btn-test{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep);box-shadow:0 6px 18px rgba(184,96,127,.35)}.btn.btn-test:hover{background:#A24F6D;border-color:#A24F6D;color:#fff}
 
 .card.area .ver{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--pink-deep)}.card.area:hover .ver{text-decoration:underline}
+
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/lora-italic-var.woff) format('woff')}
+.brand svg.brand-db{width:86px;height:50px;color:#6F4A30}
+.brand-sep{width:1.5px;height:44px;background:#E6CFB6;flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
+.brand-l{font-family:var(--serif);font-style:italic;font-size:31px;color:#C86F90;line-height:.95}
+.brand-n{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:500;font-size:18px;color:#4A3022;margin-top:4px;letter-spacing:.01em}
+@media (max-width:420px){.brand svg.brand-db{width:62px;height:36px}.brand-l{font-size:23px}.brand-n{font-size:14px}.brand-sep{height:32px}}
