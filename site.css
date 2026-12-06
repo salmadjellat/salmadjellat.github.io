@@ -425,3 +425,18 @@ footer.site a:hover{text-decoration:underline}
 .brand-l{font-family:var(--serif);font-style:italic;font-size:31px;color:#C86F90;line-height:.95}
 .brand-n{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:500;font-size:18px;color:#4A3022;margin-top:4px;letter-spacing:.01em}
 @media (max-width:420px){.brand svg.brand-db{width:62px;height:36px}.brand-l{font-size:23px}.brand-n{font-size:14px}.brand-sep{height:32px}}
+/*areas-ilustradas*/
+.areas .card.area{padding:0;overflow:hidden;gap:0;border:none;box-shadow:0 2px 0 rgba(111,74,48,.06),0 10px 30px -14px rgba(111,74,48,.25)}
+.area .art{display:block;height:150px;position:relative;overflow:hidden}
+.area .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+a.area:hover .art svg{transform:scale(1.07) rotate(-1deg)}
+.area .art+h3{margin:22px 26px 8px}
+.area h3{font-size:26px}
+.area > p{margin:0 26px 14px}
+.area .tag{margin:auto 26px 0}
+.card.area .ver{margin:16px 26px 24px;align-self:flex-start;background:var(--brown);color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;transition:background .2s,padding .2s}
+.card.area .ver i{font-style:normal;display:inline-block;transition:transform .2s}
+.card.area:hover .ver{text-decoration:none;background:var(--pink-deep)}
+.card.area:hover .ver i{transform:translateX(4px)}
+a.area:hover{transform:translateY(-4px);box-shadow:0 2px 0 rgba(111,74,48,.06),0 18px 40px -14px rgba(111,74,48,.35)}
+@media (max-width:600px){.area .art{height:130px}}
