@@ -111,6 +111,7 @@ button,select{text-transform:inherit}
 .op.tk[data-v="t"],.op.tk[data-v="b"]{background:#DFF3E2}.op.tk[data-v="k"],.op.tk[data-v="m"]{background:#DCEBFA}
 .op.tk[data-v="s"]{background:#FFE7D1}.op.tk[data-v="n"]{background:#EEF1F4}
 .resp-b{padding:6px 12px;font-size:15px}
+.adulto-b.grande{font-size:17px;padding:10px 18px;background:#FFF6D6;border:3px dashed #C9A27E;color:#4A3022}.adulto-b.grande.visto{font-size:24px;border-style:solid;background:#FFE9A8}
 .resp{position:fixed;inset:0;background:rgba(20,60,30,.55);display:grid;place-items:center;z-index:100;padding:16px}
 .resp-c{background:#fff;border:4px solid var(--tinta);border-radius:28px;padding:24px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
 .globo{font-size:80px;transition:transform 4s ease-in-out;transform:scale(.8);font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif}
@@ -156,7 +157,7 @@ const app=document.getElementById('app');
 let goles=0; try{goles=+localStorage.getItem('taylor-puntos')||0}catch(e){}
 let est={}; try{est=JSON.parse(localStorage.getItem('taylor-est')||'{}')}catch(e){}
 const guardar=()=>{try{localStorage.setItem('taylor-puntos',goles);localStorage.setItem('taylor-est',JSON.stringify(est))}catch(e){}};
-function decir(t,r){try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=r||.75;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function decir(t,r){return;try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=r||.75;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function nivel(id){try{return Math.max(1,Math.min(3,window.ROT?ROT.vuelta(NINO,id):1))}catch(e){return 1}}
 
 /* ---------- datos ---------- */
@@ -206,7 +207,7 @@ function menu(){
   app.innerHTML=`<div class="top"><a class="chip" href="j-519a61b726ee0c27.html">← Mis juegos</a>${bResp}<div class="marcador">🧱 Piezas <b>${goles}</b></div></div>
   <h1>El zoo de Lego de Taylor</h1><p class="sub">Elige un juego. ¡Cada acierto es una pieza nueva!</p>
   <div class="menu">${JUEGOS.map(j=>`<button class="juego" data-id="${j.id}"><span class="ico">${j.ico}</span><span class="t"><b>${j.nombre}</b><span>${j.desc}</span><span class="estrellas">${est[j.id]?'🏆 ×'+est[j.id]:''}</span></span></button>`).join('')}</div>
-  <div class="nota"><b>Para el adulto:</b> Tita es la tortuga (la «t», con la punta de la lengua detrás de los dientes) y Kiko es el cocodrilo (la «c» de «casa», con la parte de atrás de la lengua). El botón 🔊 dice la palabra; si la tablet no habla, decidla vosotros tapándoos la boca. Con «👀 Para el adulto» veis la palabra (volved a tocarlo para ocultarla). Las partidas son cortas a propósito. Si se equivoca, el juego le vuelve a decir la palabra y le enseña la buena: no hace falta corregirle. Si le notáis agobiado, pulsad <b>🎈 Respirar</b> o dejadlo para otro rato: es mejor parar a tiempo que terminar el juego.</div>`;
+  <div class="nota"><b>Para el adulto:</b> Tita es la tortuga (la «t», con la punta de la lengua detrás de los dientes) y Kiko es el cocodrilo (la «c» de «casa», con la parte de atrás de la lengua). Los juegos de escuchar los decís vosotros: tocad «👀 Adulto» para ver la palabra o la sílaba, decidla en voz alta tapándoos la boca (para que no la lea en los labios) y volved a tocar para ocultarla. En «Kiko el detective» decid la palabra tal cual aparece, aunque esté mal dicha. En «¿Dónde está Kiko?» decid la palabra despacio, separando los trozos. Las partidas son cortas a propósito. Si se equivoca, el juego le enseña la buena brillando: no hace falta corregirle. Si le notáis agobiado, pulsad <b>🎈 Respirar</b> o dejadlo para otro rato: es mejor parar a tiempo que terminar el juego.</div>`;
   engResp();app.querySelectorAll('.juego').forEach(b=>b.onclick=()=>empezar(b.dataset.id));
 }
 
@@ -244,7 +245,7 @@ function cabecera(sinProg){
   return `<div class="top"><button class="chip" id="volver">← Juegos</button>${bResp}<div class="marcador">🧱 <b>${goles}</b></div></div>
   ${sinProg?'':`<div class="progreso">${Array.from({length:RONDAS},(_,i)=>`<i class="${i<J.ronda?'hecho':''}"></i>`).join('')}</div>`}`;
 }
-function bAdulto(txt){return `<button class="adulto-b" id="adulto" data-w="${txt}">👀 Para el adulto</button>`}
+function bAdulto(txt){return `<button class="adulto-b grande" id="adulto" data-w="${txt}">👀 Adulto: toca aquí y dilo en voz alta</button>`}
 const LEGO=['#E3000B','#FFCF00','#006CB7','#00A650','#F57F20','#E66BA0'];
 function ladrillos(n,c){return Array.from({length:n},(_,i)=>`<span class="brick" style="background:${c||LEGO[i%LEGO.length]}"></span>`).join('')}
 function escena(it){
@@ -256,31 +257,30 @@ function escena(it){
   return '';
 }
 function pregunta(it){
-  if(it.q==='tk')return `<div class="dibujo">${it.e}</div><button class="palmar" id="oir" type="button">🔊 Escuchar</button>${bAdulto('«'+it.w+'»')}
+  if(it.q==='tk')return `<div class="dibujo">${it.e}</div>${bAdulto('«'+it.w+'»')}
     <div class="opciones"><button class="op tk" data-v="t">🐢<small>TITA</small></button><button class="op tk" data-v="k">🐊<small>KIKO</small></button></div>`;
-  if(it.q==='bien')return `<div class="dibujo">${it.e}</div><button class="palmar" id="oir" type="button">🔊 Escuchar</button>${bAdulto('Decid: «'+it.w+'»')}
+  if(it.q==='bien')return `<div class="dibujo">${it.e}</div>${bAdulto('Decid: «'+it.w+'»')}
     <div class="opciones"><button class="op tk" data-v="b">👍<small>BIEN</small></button><button class="op tk" data-v="m">👎<small>MAL</small></button></div>`;
-  if(it.q==='rr')return `<div class="dibujo">${it.e}</div><button class="palmar" id="oir" type="button">🔊 Escuchar</button>${bAdulto('«'+it.w+'»')}
+  if(it.q==='rr')return `<div class="dibujo">${it.e}</div>${bAdulto('«'+it.w+'»')}
     <div class="opciones"><button class="op tk" data-v="s">🏍️<small>RRR</small></button><button class="op tk" data-v="n">🤫<small>NO</small></button></div>`;
-  if(it.q==='pos')return `<div class="dibujo">${it.e}</div><div class="palabra">${it.s.map((y,k)=>`<button class="sil op lego" data-v="${k}" style="background:${LEGO[k%LEGO.length]}">${y}</button>`).join('')}</div>
-    <button class="palmar" id="trozos" type="button">🔊 Escuchar por trozos</button>`;
-  if(it.q==='rima')return `<div class="dibujo">${E[it.a]}</div><button class="palmar" id="oir" type="button">🔊 Escuchar</button>${bAdulto('«'+it.a+'» → '+it.ops.join(' · '))}
+  if(it.q==='pos')return `<div class="dibujo">${it.e}</div><div class="palabra">${it.s.map((y,k)=>`<button class="sil op lego" data-v="${k}" style="background:${LEGO[k%LEGO.length]}">${y}</button>`).join('')}</div>${bAdulto('Decid despacio: «'+it.s.join(' - ')+'»')}`;
+  if(it.q==='rima')return `<div class="dibujo">${E[it.a]}</div>${bAdulto('«'+it.a+'» → '+it.ops.join(' · '))}
     <div class="opciones">${it.ops.map(s=>`<button class="op emo" data-v="${s}">${E[s]}</button>`).join('')}</div>`;
   if(it.q==='dom')return `${bAdulto('«'+it.fin+'» → '+it.ops.map(o=>o.l).join(' · '))}<div class="opciones">${it.ops.map(o=>`<button class="op ficha-op" data-v="${o.l}"><span class="ficha"><i>${E[o.l]}</i><i>${E[o.r]}</i></span></button>`).join('')}</div>`;
 }
-const CONSIGNA={'tita-kiko':'Escucha. ¿Es de Tita, la tortuga, o de Kiko, el cocodrilo?','torres':'Escucha la palabra. ¿Va en la torre de Tita o en la de Kiko?','detective':'Mira el dibujo y escucha. ¿Lo ha dicho bien o mal?',
+const CONSIGNA={'tita-kiko':'Escucha a tu adulto. ¿Es de Tita, la tortuga, o de Kiko, el cocodrilo?','torres':'Escucha la palabra. ¿Va en la torre de Tita o en la de Kiko?','detective':'Mira el dibujo y escucha cómo lo dice tu adulto. ¿Lo ha dicho bien o mal?',
  'motor':'Escucha. ¿Suena el motor RRR fuerte?','rimas':'¿Cuál termina igual que este?','domino':'¿Qué ficha empieza con el mismo sonido que el último dibujo?','oca':'Escucha la palabra. ¿Tita o Kiko?','carrera':'¡Contesta y tu animal corre!'};
 function pintar(){
   if(J.ronda>=RONDAS)return final();
   J.fallos=0;const it=J.items[J.ronda];
-  let cons=CONSIGNA[J.id]||'';if(J.id==='donde')cons=`Escucha y toca la pieza donde está ${it.who==='k'?'🐊 <b>KIKO</b>':'🐢 <b>TITA</b>'}.`;
+  let cons=CONSIGNA[J.id]||'';if(J.id==='donde')cons=`Escucha a tu adulto y toca la pieza donde está ${it.who==='k'?'🐊 <b>KIKO</b>':'🐢 <b>TITA</b>'}.`;
   if(J.id==='carrera')cons=it.q==='rr'?'¿Suena el motor RRR fuerte?':'¿Tita o Kiko?';
   let cuerpo=`<div class="titulo">${(JUEGOS.find(j=>j.id===J.id)||{}).nombre}</div>${escena(it)}`;
   if(J.id==='oca'&&!J.tirado){cuerpo+=`<div class="consigna">Tira el dado para avanzar.</div><button class="dado-b" id="dado" type="button">🎲 Tirar el dado</button>`}
   else cuerpo+=`<div class="consigna">${cons}</div>${pregunta(it)}`;
   app.innerHTML=cabecera()+`<div class="campo" id="campo">${cuerpo}<div class="msg" id="msg"></div></div>`;
   document.getElementById('volver').onclick=menu;engResp();
-  const ad=document.getElementById('adulto');if(ad)ad.onclick=()=>{const v=ad.classList.toggle('visto');ad.textContent=v?ad.dataset.w+' · ocultar':'👀 Para el adulto'};
+  const ad=document.getElementById('adulto');if(ad)ad.onclick=()=>{const v=ad.classList.toggle('visto');ad.textContent=v?ad.dataset.w+' · ocultar':'👀 Adulto: toca aquí y dilo en voz alta'};
   const dado=document.getElementById('dado');if(dado){dado.onclick=()=>{const v=1+Math.floor(Math.random()*3);dado.disabled=true;dado.textContent='🎲 ¡Un '+v+'!';
     setTimeout(()=>{J.casilla=Math.min(19,J.casilla+v);let extra='';if([5,11,16].includes(J.casilla)){J.casilla=Math.min(19,J.casilla+2);extra='🧱 ¡Pieza especial! Avanzas 2 más.'}J.tirado=true;pintar();if(extra)document.getElementById('msg').textContent=extra},700)};return}
   const say=it.q==='rima'?it.a:it.w;
@@ -290,7 +290,7 @@ function pintar(){
 }
 function correcta(){return String(J.items[J.ronda].ok)}
 const BIEN=['¡Muy bien!','¡Toma ya!','¡Genial!','¡Qué crack!','¡Pieza conseguida!','¡Así se hace!'];
-const ANIMO=['¡Vamos a escucharlo otra vez! 👂','¡No pasa nada! Escucha otra vez.','¡Casi! Mira la que brilla ✨'];
+const ANIMO=['¡No pasa nada! Mira la que brilla ✨','¡Casi! Mira la que brilla ✨','¡Tú puedes! Mira la que brilla ✨'];
 function responder(btn){
   if(J.bloq||btn.disabled)return;
   const it=J.items[J.ronda];const ok=btn.dataset.v===correcta();
@@ -305,7 +305,7 @@ function responder(btn){
   }else{
     J.fallos++;btn.classList.add('mal');btn.disabled=true;
     document.getElementById('msg').textContent=ANIMO[Math.min(J.fallos-1,ANIMO.length-1)];
-    const say=it.q==='rima'?it.a:it.q==='pos'?null:it.w;if(say)setTimeout(()=>decir(say),500);
+    
     app.querySelectorAll('.op[data-v]').forEach(b=>{if(b.dataset.v===correcta())b.classList.add('pista')});
   }
 }

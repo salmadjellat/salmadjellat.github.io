@@ -161,7 +161,7 @@ function menu(){
   app.innerHTML=`<div class="top"><a class="chip" href="j-41f17b2f1741f6c8.html">← Mis juegos</a><div class="marcador">🏁 Puntos <b>${goles}</b></div></div>
   <h1>La carrera de las palabras</h1><p class="sub">Elige un juego. ¡Cada acierto es un punto!</p>
   <div class="menu">${JUEGOS.map(j=>`<button class="juego" data-id="${j.id}"><span class="ico">${j.ico}</span><span class="t"><b>${j.nombre}</b><span>${j.desc}</span><span class="estrellas">${est[j.id]?'🏆 ×'+est[j.id]:''}</span></span></button>`).join('')}</div>
-  <div class="nota"><b>Para el adulto:</b> los juegos de sonidos van sin letras para que Martín escuche y diga las palabras; en «¿Cuál empieza así?», «¿Dónde está la sílaba?», «Lee y busca» y «Completa la palabra» lee sílabas y palabras con m, l, p, s, t y n. En los juegos de Sisi y Zico, el botón 🔊 dice la palabra; si la tablet no habla o su voz no distingue la s de la z (voces con seseo), decidla vosotros con naturalidad. Con el botón «👀 Para el adulto» podéis ver el nombre de los dibujos o los trozos de palabra; volved a tocarlo para ocultarlo. En «La otra mitad», los cochecitos suenan al tocarlos (si la tablet no habla, decid vosotros los trozos). Si falla dos veces, la respuesta correcta brilla para ayudarle.</div>`;
+  <div class="nota"><b>Para el adulto:</b> los juegos de sonidos van sin letras para que Martín escuche y diga las palabras; en «¿Cuál empieza así?», «¿Dónde está la sílaba?», «Lee y busca» y «Completa la palabra» lee sílabas y palabras con m, l, p, s, t y n. En los juegos de Sisi y Zico, el botón 🔊 dice la palabra; si la tablet no habla o su voz no distingue la s de la z (voces con seseo), decidla vosotros con naturalidad. Con el botón «👀 Para el adulto» podéis ver el nombre de los dibujos o los trozos de palabra; volved a tocarlo para ocultarlo. En «La otra mitad», los trozos los decís vosotros: tocad «👀 Para el adulto», decid el trozo y luego el de cada cochecito, tapándoos la boca. Si falla dos veces, la respuesta correcta brilla para ayudarle.</div>`;
   app.querySelectorAll('.juego').forEach(b=>b.onclick=()=>empezar(b.dataset.id));
 }
 
@@ -202,10 +202,9 @@ function pintar(){
     <div class="opciones">${ops.map(s=>`<button class="op emo" data-v="${s}">${E[s]}</button>`).join('')}</div>`;
   }
   if(J.id==='mitad'){
-    const pieza=`<button class="sil dada" id="dada" type="button">🔊</button>`,hueco=`<span class="sil hueco" id="hueco">?</span>`;
-    cuerpo=`<div class="titulo">La otra mitad</div><div class="consigna">Escucha el trozo y elige el cochecito que completa la palabra.</div>
-    <div class="dibujo">${E[it.w]}</div><div class="palabra">${it.falta?pieza+hueco:hueco+pieza}</div>${bAdulto((it.falta?it.dada+' · ?':'? · '+it.dada)+'  → «'+it.w+'» · '+it.ops.map((x,i)=>COCHES[i]+' '+x).join('  '))}
-    <button class="palmar" id="todas" type="button">🔊 Escuchar los tres</button>
+    const pieza=`<span class="sil dada" id="dada">👂</span>`,hueco=`<span class="sil hueco" id="hueco">?</span>`;
+    cuerpo=`<div class="titulo">La otra mitad</div><div class="consigna">Escucha a tu adulto y elige el cochecito que completa la palabra.</div>
+    <div class="dibujo">${E[it.w]}</div><div class="palabra">${it.falta?pieza+hueco:hueco+pieza}</div>${bAdulto('Decid «'+it.dada+'» y luego cada coche: '+it.ops.map((x,i)=>COCHES[i]+' «'+x+'»').join('  ')+'  → «'+it.w+'»')}
     <div class="opciones">${it.ops.map((s,i)=>`<button class="op coche" data-v="${s}">${COCHES[i]}</button>`).join('')}</div>`;
   }
   if(J.id==='garaje'){
@@ -235,9 +234,7 @@ function pintar(){
   document.getElementById('volver').onclick=menu;
   const ad=document.getElementById('adulto');if(ad)ad.onclick=()=>{const v=ad.classList.toggle('visto');ad.textContent=v?ad.dataset.w+' · ocultar':'👀 Para el adulto'};
   const oir=document.getElementById('oir');if(oir){oir.onclick=()=>decir(it.w);setTimeout(()=>decir(it.w),300)}
-  if(J.id==='mitad'){document.getElementById('dada').onclick=()=>decir(it.dada);setTimeout(()=>decir(it.dada),300);
-    document.getElementById('todas').onclick=()=>{const bs=[...app.querySelectorAll('.op.coche')];bs.forEach((b,i)=>setTimeout(()=>{bs.forEach(x=>x.classList.remove('suena'));b.classList.add('suena');decir(b.dataset.v);setTimeout(()=>b.classList.remove('suena'),900)},i*1300))};}
-  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(J.id==='mitad'){decir(b.dataset.v);setTimeout(()=>responder(b),650)}else responder(b)});
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>responder(b));
 }
 function correcta(){const it=J.items[J.ronda];return (it&&it.ok!==undefined)?it.ok:it[1]}
 const BIEN=['¡Brum, brum!','¡Meta!','¡Qué crack!','¡Muy bien!','¡Toma ya!'];
@@ -247,7 +244,7 @@ function responder(btn){
   if(ok){
     J.bloq=true;btn.classList.add('ok');goles++;guardar();
     if(J.id==='completa'){const h=document.getElementById('hueco');h.textContent=btn.dataset.v;h.classList.remove('hueco')}
-    if(J.id==='mitad'){const it=J.items[J.ronda];const h=document.getElementById('hueco');h.textContent='✔';h.classList.remove('hueco');setTimeout(()=>decir(it.w,.9),200)}
+    if(J.id==='mitad'){const it=J.items[J.ronda];const h=document.getElementById('hueco');h.textContent='✔';h.classList.remove('hueco')}
     const g=document.createElement('div');g.className='gol';g.textContent=BIEN[Math.floor(Math.random()*BIEN.length)];document.getElementById('campo').appendChild(g);
     setTimeout(()=>{J.bloq=false;J.primera=(J.primera||0)+(J.fallos===0?1:0);J.ronda++;pintar()},1400);
   }else{
