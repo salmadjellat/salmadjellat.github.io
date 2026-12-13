@@ -135,7 +135,7 @@ const W={
  d:[['dado','🎲'],['nido','🪺'],['moneda','🪙'],['candado','🔒'],['diente','🦷'],['espada','🗡️'],['ducha','🚿'],['nudo','🪢'],['medusa','🪼']],
  l:[['luna','🌙'],['lobo','🐺'],['vela','🕯️'],['ola','🌊'],['limón','🍋'],['león','🦁'],['sol','☀️'],['abuela','👵'],['maleta','🧳'],['pelota','⚽']],
  r:[['pera','🍐'],['toro','🐂'],['oreja','👂'],['corona','👑'],['jirafa','🦒'],['cereza','🍒'],['sirena','🧜‍♀️'],['mariposa','🦋'],['tijeras','✂️'],['canguro','🦘']]};
-const PSEUDO={d:['dupa','teda','mido','fedo','sadu','nuda'],l:['lefo','pilu','mela','tulo','sifa','nalu'],r:['fera','tiru','meri','nore','seru','fira']};
+const PSEUDO={d:['dupa','teda','mido','fedo','sadu','nuda','dupame','tedosa','midafe','nodepu'],l:['lefo','pilu','mela','tulo','sifa','nalu','lefomi','pilusa','melato','tulope'],r:['fera','tiru','meri','nore','seru','fira','ferama','tirupe','merisa','norefu']};
 const persDLR=()=>['d','l','r'].map(k=>({v:k,e:LET[k].e,t:k.toUpperCase()+' '+k}));
 function rondaDLR(conDibujo){
   const it=sh([...pick(W.d,3).map(x=>[...x,'d']),...pick(W.l,3).map(x=>[...x,'l']),...pick(W.r,2).map(x=>[...x,'r'])]);
@@ -166,10 +166,10 @@ const JUEGOS=[
  {id:'dlr3',ico:'🪄',nombre:'Palabras inventadas',desc:'Palabras que no existen.',consigna:'Es una palabra inventada. ¿Qué sonido tiene: d, l o r?',
   gen:()=>sh([...pick(PSEUDO.d,3).map(w=>[w,'d']),...pick(PSEUDO.l,3).map(w=>[w,'l']),...pick(PSEUDO.r,2).map(w=>[w,'r'])]).map(([w,k])=>({tipo:'pers',ok:k,escena:`<div class="dibujo">🪄</div>${adulto(w)}`,ops:persDLR()}))},
  {id:'caza',ico:'🔎',nombre:'Caza el sonido',desc:'¿Qué dibujo tiene el sonido?',
-  gen:()=>{const ks=sh(['d','l','r','d','l','r','d','l']);return ks.map(k=>{const otros=['d','l','r'].filter(x=>x!==k);const b=pick(W[k],1)[0];const ds=otros.map(o=>pick(W[o],1)[0]);
+  gen:()=>{const ks=sh(['d','l','r','d','l','r','d','l']);return ks.map(k=>{const otros=['d','l','r'].filter(x=>x!==k);const b=pick(W[k],1)[0];const ds=otros.map(o=>pick(W[o],1)[0]);{const o2=sh(otros)[0];const x=pick(W[o2].filter(y=>!ds.some(z=>z[0]===y[0])),1)[0];if(x)ds.push(x)}
    return {ok:b[0],consigna:`Di el nombre de cada dibujo. ¿Cuál tiene el sonido <b>${k}</b>?`,escena:`<div class="letra-grande">${k.toUpperCase()} ${k}</div>`,ops:sh([b,...ds]).map(([w,e])=>({v:w,t:e,emo:1}))}})}},
  {id:'completa',ico:'🧩',nombre:'Completa con sentido',desc:'Elige el trozo que forma la palabra del dibujo.',consigna:'¿Qué trozo completa la palabra para que sea el dibujo?',
-  gen:()=>pick(COMP,RONDAS).map(([a,e,b])=>{const v=b[1];const ops=sh(['d','l','r'].map(c=>c+v));return {ok:b,escena:`<div class="dibujo">${e}</div><div class="palabra"><span class="sil">${a}</span><span class="sil hueco" id="hueco">?</span></div>`,ops:ops.map(o=>({v:o,t:o})),
+  gen:()=>pick(COMP,RONDAS).map(([a,e,b])=>{const v=b[1];const ops=sh(['d','l','r','n'].map(c=>c+v));return {ok:b,escena:`<div class="dibujo">${e}</div><div class="palabra"><span class="sil">${a}</span><span class="sil hueco" id="hueco">?</span></div>`,ops:ops.map(o=>({v:o,t:o})),
    alAcertar:()=>{const h=document.getElementById('hueco');h.textContent=b;h.classList.remove('hueco')}}})},
  {id:'frases',ico:'📝',nombre:'Corrige la frase',desc:'Encuentra la palabra que suena mal.',consigna:'Lee la frase en voz alta. Toca la palabra que está mal dicha.',
   gen:()=>pick(FRASES,RONDAS).map(f=>{const bien=f[f.length-1];const ws=f.slice(0,-1);const malo=ws.find(w=>MAL.has(w.replace(/[.,]/g,'')));
@@ -448,8 +448,8 @@ const G={
  xforma:()=>{const B={mpl:F_MPL,mpl2:F_MPL.filter(x=>x[1].length===2),dlr:F_DLR,ari:F_ARI,ani:F_ANI}[X.forma];const todas=[...new Set(B.flatMap(x=>x[1]))];
    return pk(B,R8).map(([e,s])=>{let d=[];if(X.forma==='dlr')d=s.filter(x=>/^[dlr]/.test(x)).map(x=>x.replace(/^[dlr]/,c=>sh_(['d','l','r'].filter(y=>y!==c))[0]));
      if(X.forma==='ani')d=s.map(invSil).filter(Boolean);
-     d=[...new Set(d.filter(x=>!s.includes(x)))];const extra=sh_(todas.filter(x=>!s.includes(x)&&!d.includes(x)));while(d.length<(X.forma==='ani'?3:2))d.push(extra.pop());
-     return {forma:1,e,s,tiles:sh_([...s,...d.slice(0,X.forma==='ani'?3:2)])}})},
+     d=[...new Set(d.filter(x=>!s.includes(x)))];const extra=sh_(todas.filter(x=>!s.includes(x)&&!d.includes(x)));while(d.length<((X.forma==='ani'||X.forma==='dlr')?3:2))d.push(extra.pop());
+     return {forma:1,e,s,tiles:sh_([...s,...d.slice(0,(X.forma==='ani'||X.forma==='dlr')?3:2)])}})},
  xregla:()=>pk(REGLA,R8).map(([w,o,ok,r])=>({escena:`<div class="xpal">${w.replace('_','<span style="color:#B9C4CC">_</span>')}</div>`,consigna:'¿Qué letra o letras faltan?',ops:sh_(o).map(v=>({v,t:v==='·'?'sin h':v})),ok,regla:r})),
  xran:()=>{const cats=sh_(['colores','objetos','numeros','letras']);return Array.from({length:R8},(_,i)=>cats[i%4]).map(c=>{const b=RANB[c];const g=[];for(let i=0;i<40;i++){let x;do{x=b[Math.floor(Math.random()*5)]}while(g.length&&g[g.length-1]===x);g.push(x)}return {ran:1,cat:c,g}})},
  xdiferente:()=>{const n=Math.min(3,window.ROT?Math.max(1,ROT.vuelta(X.nino,'xdiferente')):1);return pk(PSB,R8).map(w=>{const N=[16,20,24][n-1];const d=altera(w);const pos=Math.floor(Math.random()*N);

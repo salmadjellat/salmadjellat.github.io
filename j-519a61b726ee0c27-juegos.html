@@ -217,9 +217,9 @@ const qTK=w=>({q:'tk',w,e:E[w],ok:K.includes(w)?'k':'t'});
 const qRR=(w)=>({q:'rr',w,e:E[w],ok:RR.si.includes(w)?'s':'n'});
 function generar(id){
   const n=nivel(id);
-  if(id==='tita-kiko'){if(n>=3)return pick([...K,...T],RONDAS).map(w=>({...qTK(w),e:'👂'}));
+  if(id==='tita-kiko'){if(n>=3)return sh([...pick([...K,...T].filter(w=>!/^(c|q|k|t)/.test(w)),4),...pick([...K,...T].filter(w=>/^(c|q|k|t)/.test(w)),RONDAS-4)]).map(w=>({...qTK(w),e:'👂'}));
     const L=n===1?SIL[1]:SIL[2];return Array.from({length:RONDAS},()=>{const p=L[Math.floor(Math.random()*L.length)];const k=Math.random()<.5?1:0;return {q:'tk',w:p[k],e:'👂',ok:k?'k':'t'}})}
-  if(id==='torres')return sh([...pick(K,3),...pick(T,3)]).map(qTK);
+  if(id==='torres')return sh([...pick(K.filter(w=>!/^(c|q|k)/.test(w)),2),...pick(K.filter(w=>/^(c|q|k)/.test(w)),1),...pick(T.filter(w=>!/^t/.test(w)),2),...pick(T.filter(w=>/^t/.test(w)),1)]).map(qTK);
   if(id==='detective')return pick(MAL,RONDAS).map(([b,m])=>{const bien=Math.random()<.5;return {q:'bien',w:bien?b:m,e:E[b],ok:bien?'b':'m'}});
   if(id==='donde'){const pool=n>=3?[...POS.k.map(x=>[...x,'k']),...POS.t.map(x=>[...x,'t'])]:n===2?POS.k.map(x=>[...x,'k']):POS.k.filter(x=>x[2]===0||x[2]===x[1].length-1).map(x=>[...x,'k']);
     return pick(pool,RONDAS).map(([w,s,ok,who])=>({q:'pos',w,e:E[w],s,ok:String(ok),who}))}

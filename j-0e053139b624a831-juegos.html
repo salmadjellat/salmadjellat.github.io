@@ -132,21 +132,21 @@ const RIM=[[['toro','🐂'],['loro','🦜'],['oro','🥇']],[['dado','🎲'],['h
 const ORD=['1.º','2.º','3.º','4.º'];
 const JUEGOS=[
  {id:'bienmal',ico:'🤔',nombre:'¿Lo ha dicho bien?',desc:'Escucha y descubre si la palabra está bien dicha.',consigna:'Mira el dibujo y escucha. ¿La palabra está bien dicha o mal dicha?',
-  gen:()=>{const sel=pick(BM,RONDAS);return sel.map((x,i)=>{const bien=i%2===0;return {tipo:'pers',ok:bien?'b':'m',escena:`<div class="dibujo">${x[2]}</div>${adulto(bien?x[0]:x[1])}`,ops:[{v:'b',e:'👍',t:'Bien'},{v:'m',e:'👎',t:'Mal'}]}}).sort(()=>Math.random()-.5)}},
+  gen:()=>{const sel=pick(BM.filter(x=>!['mariposa','candado','medusa','espada','corona','sirena'].includes(x[0])),RONDAS);return sel.map((x,i)=>{const bien=i%2===0;return {tipo:'pers',ok:bien?'b':'m',escena:`<div class="dibujo">${x[2]}</div>${adulto(bien?x[0]:x[1])}`,ops:[{v:'b',e:'👍',t:'Bien'},{v:'m',e:'👎',t:'Mal'}]}}).sort(()=>Math.random()-.5)}},
  {id:'posicion',ico:'📍',nombre:'¿En qué trozo suena?',desc:'Busca la sílaba de la d o de la r.',
-  gen:()=>{const d=pick(POS.filter(x=>x[4]==='d'),4),r=pick(POS.filter(x=>x[4]==='r'),4);return sh([...d,...r]).map(([w,e,n,p,k])=>({ok:String(p),consigna:`Di la palabra dando una palmada por trozo. ¿En qué trozo suena la <b>${k}</b> de ${k==='d'?'Dida':'Mara'}?`,escena:`<div class="dibujo">${e}</div>`,ops:Array.from({length:n},(_,i)=>({v:String(i+1),t:ORD[i]}))}))}},
+  gen:()=>{const d=pick(POS.filter(x=>x[4]==='d'&&x[2]<=3),4),r=pick(POS.filter(x=>x[4]==='r'&&x[2]<=3),4);return sh([...d,...r]).map(([w,e,n,p,k])=>({ok:String(p),consigna:`Di la palabra dando una palmada por trozo. ¿En qué trozo suena la <b>${k}</b> de ${k==='d'?'Dida':'Mara'}?`,escena:`<div class="dibujo">${e}</div>`,ops:Array.from({length:n},(_,i)=>({v:String(i+1),t:ORD[i]}))}))}},
  {id:'falta',ico:'🧩',nombre:'La sílaba perdida',desc:'¿Qué trozo falta: el de Dida o el de Mara?',consigna:'Mira el dibujo. ¿Qué trozo falta en la palabra?',
   gen:()=>pick(SF,RONDAS).map(([sil,i,e])=>{const b=sil[i],c=b[0],v=b.slice(1),sw=(c==='d'?'r':'d')+v,ov=c+pick(['a','e','i','o','u'].filter(x=>x!==v),1)[0];
-   return {ok:b,escena:`<div class="dibujo">${e}</div><div class="palabra">${sil.map((s,j)=>j===i?'<span class="sil hueco" id="hueco">?</span>':`<span class="sil">${s}</span>`).join('')}</div>`,ops:sh([b,sw,ov]).map(o=>({v:o,t:o})),
+   return {ok:b,escena:`<div class="dibujo">${e}</div><div class="palabra">${sil.map((s,j)=>j===i?'<span class="sil hueco" id="hueco">?</span>':`<span class="sil">${s}</span>`).join('')}</div>`,ops:sh([b,sw,ov,...pick(['l','n','t','m'].map(x=>x+v).filter(x=>![b,sw,ov].includes(x)),1)]).map(o=>({v:o,t:o})),
     alAcertar:()=>{const h=document.getElementById('hueco');h.textContent=b;h.classList.remove('hueco')}}})},
  {id:'cambia',ico:'🔁',nombre:'Cambia el sonido',desc:'Cambia d por r (o r por d): ¿qué palabra sale?',
   gen:()=>pick(CAMBIA,RONDAS).map(([o,e,a,b,ok,dis])=>({ok,consigna:`Lee la palabra. Cambia la <b>${a}</b> por la <b>${b}</b>. ¿Qué palabra sale?`,
     escena:`${e?`<div class="dibujo">${e}</div>`:''}<div class="palabra"><span class="sil">${o}</span></div><div class="dibujo" style="font-size:44px">${a==='d'?'🐉':'🧚'} ➜ ${b==='d'?'🐉':'🧚'}</div>`,
     ops:sh([ok,o,dis]).map(w=>({v:w,t:w}))}))},
  {id:'sonidos',ico:'🔢',nombre:'Cuenta los sonidos',desc:'¿Cuántos sonidos tiene la palabra?',consigna:'Di la palabra muy despacio, sonido a sonido. ¿Cuántos sonidos tiene?',
-  gen:()=>pick(SON,RONDAS).map(([w,e,n])=>({ok:String(n),escena:`<div class="dibujo">${e}</div>`,ops:[3,4,5,6].map(k=>({v:String(k),t:String(k)}))}))},
+  gen:()=>pick(SON.filter(x=>x[2]<=4),RONDAS).map(([w,e,n])=>({ok:String(n),escena:`<div class="dibujo">${e}</div>`,ops:[3,4,5].map(k=>({v:String(k),t:String(k)}))}))},
  {id:'palmadas',ico:'👏',nombre:'Palmadas de sílabas',desc:'¿Cuántos trozos tiene la palabra?',consigna:'Di la palabra dando palmadas. ¿Cuántas palmadas son?',
-  gen:()=>pick(SF,RONDAS).map(([sl,p,e])=>({ok:String(sl.length),escena:`<div class="dibujo">${e}</div>${adulto(sl.join(''))}`,ops:[1,2,3,4].map(k=>({v:String(k),t:String(k)}))}))},
+  gen:()=>pick([...SF,[['sol'],0,'☀️'],[['pez'],0,'🐟'],[['hi','po','pó','ta','mo'],0,'🦛'],[['te','lé','fo','no'],0,'☎️'],[['ma','ri','qui','ta'],0,'🐞'],[['bi','ci','cle','ta'],0,'🚲'],[['co','co','dri','lo'],0,'🐊'],[['ma','ri','po','si','ta'],0,'🦋']],RONDAS).map(([sl,p,e])=>({ok:String(sl.length),escena:`<div class="dibujo">${e}</div>${adulto(sl.join(''))}`,ops:[1,2,3,4,5].map(k=>({v:String(k),t:String(k)}))}))},
  {id:'rimas',ico:'🎵',nombre:'Cazarrimas del mar',desc:'¿Cuál termina igual?',consigna:'Di el nombre del dibujo. ¿Cuál termina igual?',
   gen:()=>pick(RIM,RONDAS).map(g=>{const [a,b]=sh(g).slice(0,2);const otros=sh(RIM.filter(x=>x!==g)).slice(0,2).map(x=>sh(x)[0]);const ops=sh([b,...otros]);return {ok:b[0],escena:`<div class="dibujo">${a[1]}</div>${adulto(a[0]+' → '+ops.map(x=>x[0]).join(' · '))}`,ops:ops.map(x=>({v:x[0],t:x[1],emo:true}))}})},
  {id:'magicas',ico:'🪄',nombre:'Palabras mágicas largas',desc:'Palabras inventadas de tres trozos.',consigna:'Es una palabra inventada y larga. ¿Tiene la d de Dida o la r de Mara?',
@@ -270,7 +270,7 @@ function invSil(s){let m;
  if(m=s.match(/^([bcdfgpt])([rl])([aeiouáéíóú])$/))return m[1]+m[3]+m[2];
  if(m=s.match(/^([aeiouáéíóú])([lnrs])$/))return m[2]+m[1];return null}
 const G={
- xdr:()=>pk(DR,R8).map(([e,s,i])=>({escena:`<div class="dibujo">${e}</div><div class="xslots">${s.map((x,k)=>`<span class="xslot${k===i?' xh':''}">${k===i?'?':x}</span>`).join('')}</div>`,consigna:'Di el dibujo despacito. ¿Qué trozo falta?',ops:opsT([s[i],swapDR(s[i])]),ok:s[i],fill:s[i]})),
+ xdr:()=>pk(DR,R8).map(([e,s,i])=>({escena:`<div class="dibujo">${e}</div><div class="xslots">${s.map((x,k)=>`<span class="xslot${k===i?' xh':''}">${k===i?'?':x}</span>`).join('')}</div>`,consigna:'Di el dibujo despacito. ¿Qué trozo falta?',ops:opsT([s[i],swapDR(s[i]),s[i][0]+sh_(['a','e','i','o','u'].filter(v=>v!==s[i].slice(1)))[0]]),ok:s[i],fill:s[i]})),
  xfin:()=>pk(FIN,R8).map(([e,l])=>({escena:`<div class="dibujo">${e}</div>`,consigna:'Dilo en voz alta. ¿Por qué letra termina?',ops:opsT([l,...sh_(['a','o','e','s','n','l','r','z'].filter(x=>x!==l)).slice(0,2)]),ok:l})),
  xlarga:()=>Array.from({length:R8},()=>{let a,b;do{[a,b]=sh_(LARGO).slice(0,2)}while(a[1]===b[1]);const larga=Math.random()<.6;const ok=(larga?(a[1]>b[1]?a:b):(a[1]<b[1]?a:b))[0];
    return {escena:'',consigna:`Di los dos dibujos dando palmadas. ¿Cuál es más <b>${larga?'LARGA':'CORTA'}</b>?`,ops:[{v:a[0],t:a[0],emo:1},{v:b[0],t:b[0],emo:1}],ok}}),

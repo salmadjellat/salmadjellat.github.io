@@ -182,7 +182,7 @@ function pintar(){
     <div class="balones">${[1,2,3,4].map(n=>`<button class="bal op" data-v="${n}">${n}</button>`).join('')}</div>`;
   }
   if(J.id==='termina'){
-    const [a,b,w]=it;const otros=pick([...new Set(BIS.map(x=>x[1]).filter(s=>s!==b&&!BIS.some(y=>y[0]===a&&y[1]===s)))],2);
+    const [a,b,w]=it;const otros=pick([...new Set(BIS.map(x=>x[1]).filter(s=>s!==b&&!BIS.some(y=>y[0]===a&&y[1]===s)))],3);
     cuerpo=`<div class="titulo">Termina la palabra</div><div class="consigna">Mira el dibujo. ¿Qué trozo le falta?</div>
     <div class="dibujo">${E[w]}</div><div class="palabra"><span class="sil">${a}</span><span class="sil hueco" id="hueco">?</span></div>
     <div class="opciones">${sh([b,...otros]).map(s=>`<button class="op" data-v="${s}">${s}</button>`).join('')}</div>`;
