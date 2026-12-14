@@ -101,11 +101,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://logopediasalmadjellat.com/logopeda-neurorrehabilitacion-online.html</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://logopediasalmadjellat.com/juego-de-muestra.html</loc>
     <lastmod>2026-11-23</lastmod>
     <priority>0.7</priority>
@@ -130,4 +125,7 @@
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
   </url>
+<url><loc>https://logopediasalmadjellat.com/infantil.html</loc></url>
+<url><loc>https://logopediasalmadjellat.com/adultos.html</loc></url>
+<url><loc>https://logopediasalmadjellat.com/blog-comunicacion-adultos.html</loc></url>
 </urlset>
