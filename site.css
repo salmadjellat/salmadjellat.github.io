@@ -562,3 +562,6 @@ a.area:hover{transform:translateY(-4px);box-shadow:0 2px 0 rgba(111,74,48,.06),0
 
 .nav-or{opacity:.45;margin:0 6px;font-weight:400}
 @media (max-width:1180px){.nav-links{display:none}.nav-mobile{display:block}}
+
+.btn.pink{background:var(--pink-deep);color:#fff}.btn.pink:hover{background:#A2506D}
+.card.choose.adult-pink .eyebrow,.card.choose.adult-pink h3{color:var(--pink-deep)}
