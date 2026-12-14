@@ -559,3 +559,6 @@ a.area:hover{transform:translateY(-4px);box-shadow:0 2px 0 rgba(111,74,48,.06),0
 .card.ad-det .art{border-radius:14px;overflow:hidden;display:block}.card.ad-det .art svg{display:block;width:100%;height:auto}
 .card.ad-det h2{font-size:clamp(26px,3vw,34px);margin:0 0 10px}
 @media (max-width:760px){.chooser{grid-template-columns:1fr}.card.ad-det{grid-template-columns:1fr}}
+
+.nav-or{opacity:.45;margin:0 6px;font-weight:400}
+@media (max-width:1180px){.nav-links{display:none}.nav-mobile{display:block}}
