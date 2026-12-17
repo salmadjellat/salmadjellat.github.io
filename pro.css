@@ -192,3 +192,8 @@ body .chips span.chip-new,body .chips span.chip-new:nth-child(n){background:var(
 @media (max-width:860px){.col-grid.three-cols{grid-template-columns:1fr}}
 .chips a.chip-new{display:inline-flex;align-items:center;background:var(--brown-deep);color:#fff;font-weight:700;border-radius:999px;padding:8px 16px;font-size:15px;text-decoration:none}
 .chips a.chip-new:hover{background:#5A3B26}
+.btn-li svg{width:18px;height:18px;color:#0A66C2}
+.btn-li{display:inline-flex;align-items:center;gap:9px}
+@media (min-width:821px){.contact-grid{grid-template-columns:repeat(4,1fr)!important}}
+@media (min-width:521px) and (max-width:820px){.contact-grid{grid-template-columns:1fr 1fr!important}}
+.contact-card b{word-break:break-word}
