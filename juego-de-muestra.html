@@ -220,7 +220,7 @@ function pickNuevo(a,n){const base=sh(a).slice(0,n);if(!PICK_CTX)return base;con
  empezar=function(id){if(!abierto(id)){menu();avisoCerrado(msgCerrado(id));return}PICK_CTX=id;try{return _e.apply(this,arguments)}finally{PICK_CTX=null}};
 
 function enviarSalma(txt){location.href='https://wa.me/34614245087?text='+encodeURIComponent(txt)}
-function botonWA(txt){const d=document.createElement('div');d.className='wa-caja';d.innerHTML='<div class="muestra-cta"><b>Este es un juego de muestra.</b><span>A mis pacientes les preparo juegos personalizados según lo que trabajamos en las sesiones, con un juego nuevo cada día, y me llega cómo les ha ido.</span><a href="contacto.html">Pedir primera valoración</a></div>';return d}
+function botonWA(txt){const d=document.createElement('div');d.className='wa-caja';d.innerHTML='<div class="muestra-cta"><b>Este es un juego de muestra.</b><span>A mis pacientes les preparo juegos personalizados según lo que trabajamos en las sesiones, con un juego nuevo cada día, y nos llega cómo les ha ido.</span><a href="contacto.html">Pedir primera valoración</a></div>';return d}
 function fechaHoy(){return new Date().toLocaleDateString('es-ES',{day:'numeric',month:'numeric',year:'numeric'})}
 {const _f2=final;final=function(){const r=_f2.apply(this,arguments);try{const j=JUEGOS.find(x=>x.id===J.id);const p=J.primera||0;
   const txt='📊 '+NINO+' · '+(j?j.nombre:J.id)+'\n✅ '+p+' de '+RONDAS+' a la primera\n📅 '+fechaHoy()+(window.ROT?' · vuelta '+ROT.vuelta(NINO):'')+'\n💬 Comentario: ';
