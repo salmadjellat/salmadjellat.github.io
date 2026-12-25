@@ -1,0 +1,190 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Navidad · Noah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap">
+<style>:root{--bg:#FBF4EA;--card:#fff;--ink:#4A3326;--soft:#7A6252;--line:#EADBC6;--rojo:#C8453B;--verde:#2F7D5B;--oro:#E6B54A;--rosa:#E7A6BC;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',Verdana,sans-serif}
+body{background:radial-gradient(circle at 15% 0,#F6E3E3 0,transparent 40%),radial-gradient(circle at 90% 10%,#E4EFE6 0,transparent 35%),var(--bg);min-height:100vh}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}#nieve i{position:absolute;top:-30px;color:#C9D9E6;font-style:normal;animation:cae linear infinite;opacity:.8}
+@keyframes cae{to{transform:translateY(110vh) rotate(200deg)}}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left)) 40px;display:flex;flex-direction:column;gap:18px}
+.guirnalda{font-size:22px;letter-spacing:4px;text-align:center;white-space:nowrap;overflow:hidden}
+h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(30px,7vw,42px);margin:4px 0;line-height:1.1;color:var(--ink)}h1 em{color:var(--rojo);font-style:normal}
+h2{font-family:'Fredoka',sans-serif;margin:0;font-size:30px}
+.lab{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--soft)}
+.sub,p{margin:0;line-height:1.5;font-size:17px;color:var(--soft)}
+button{font:inherit;cursor:pointer;color:inherit}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.game{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.game:active{transform:translateY(2px)}.game .em{font-size:36px;width:52px;text-align:center}.game .tx{flex:1;display:flex;flex-direction:column;gap:2px}.game b{font-family:'Fredoka',sans-serif;font-size:20px}.game .tx>span{color:var(--soft);font-size:15px}.game .arr{font-size:22px;color:var(--rojo)}
+.game.cerrado{opacity:.55;filter:grayscale(.5)}.candado{color:var(--verde)!important;font-weight:800}
+.nota{background:#fff;border:2px dashed var(--oro);border-radius:16px;padding:10px 14px;font-size:15px;text-align:center}
+.out{align-self:center;background:none;border:2px solid var(--line);border-radius:999px;padding:8px 22px;color:var(--soft)}
+.foot{font-size:12px;color:var(--soft);text-align:center;letter-spacing:.08em;text-transform:uppercase}
+.cab{display:flex;justify-content:space-between;align-items:center}.volver{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800}.volver.gr{font-size:18px;padding:12px 24px}.cont{font-weight:800;color:var(--soft)}
+.pista-tr{position:relative;height:46px}.via{position:absolute;left:0;right:30px;top:30px;border-top:4px dotted #D9C6AE}.tr{position:absolute;top:2px;font-size:38px;transition:left .6s;transform:scaleX(-1)}.meta{position:absolute;right:0;top:4px;font-size:30px}
+.consigna{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(20px,5vw,26px);text-align:center;background:#fff;border-radius:18px;padding:12px 16px;border:2px solid var(--line)}
+.dib{font-size:clamp(84px,24vw,120px);text-align:center;line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.dib.peq{font-size:64px}
+.pal{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(34px,10vw,52px);text-align:center;letter-spacing:.06em}.pal.grande{font-size:clamp(38px,11vw,60px)}
+.frase{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(22px,6vw,30px);text-align:center;background:#FFF8EC;border-radius:16px;padding:12px}
+.hueco{display:inline-block;min-width:1em;border-bottom:5px solid var(--rojo);color:var(--rojo)}
+.sils{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.sil{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(28px,8vw,42px);background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 14px;min-width:64px;text-align:center}.sil.hueco{border:3px dashed var(--rojo);border-bottom:3px dashed var(--rojo)}.sil.vacia{background:#F4ECE0}
+.ops{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px}.ops.donde{grid-template-columns:repeat(var(--n),1fr)}.ops.cuenta{grid-template-columns:repeat(var(--n),1fr)}
+.ops.adivina,.ops.lee,.ops.intruso{grid-template-columns:repeat(var(--n),1fr)}.ops.intruso{grid-template-columns:repeat(2,1fr)}
+.op{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 4px 0 var(--line);min-height:76px;justify-content:center}
+.op b{font-family:'Fredoka',sans-serif;font-size:clamp(24px,7vw,36px)}.op small{font-size:12px}.ope{font-size:34px}.ope.g{font-size:clamp(46px,13vw,64px);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.op.ok{background:#E2F3E6;border-color:var(--verde)}.op.mal{animation:temb .5s;background:#FBE3E1;border-color:var(--rojo)}.op.fuera{visibility:hidden}
+@keyframes temb{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ops.discrim .op,.ops.igual .op{min-height:110px}.ops.discrim b,.ops.igual b{font-size:22px}
+.fichas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.ficha{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(26px,7vw,36px);background:#FFF3D6;border:3px solid var(--oro);border-radius:14px;padding:8px 16px;min-width:60px;box-shadow:0 4px 0 #E4CD95}.ficha.usada{visibility:hidden}.ficha.mal{animation:temb .5s;background:#FBE3E1}
+.ver{align-self:center;background:#F3E9DC;border:2px dashed #CDB79C;border-radius:999px;padding:8px 18px;font-size:15px;color:var(--soft);text-transform:none}.ver.visto{background:#fff;color:var(--ink)}.ver b{font-size:22px;letter-spacing:.05em}
+.espejo{display:flex;flex-direction:column;align-items:center;gap:8px}.espejo video{display:none;width:min(320px,80vw);aspect-ratio:4/3;object-fit:cover;border-radius:24px;border:5px solid var(--rojo);transform:scaleX(-1);background:#000}.espejo video.on{display:block}
+.camb{background:var(--verde);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:800}
+.adulto{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.adulto span{font-size:14px;color:var(--soft)}.adulto button{border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:17px}.si{background:var(--verde);color:#fff}.no{background:#F3E1D6}
+.msg{min-height:30px;text-align:center;font-weight:800;font-size:19px;color:var(--rojo)}
+.final{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}.res{font-family:'Fredoka',sans-serif;font-size:24px;color:var(--ink)}
+.fiesta{position:fixed;top:40%;font-size:40px;z-index:9;pointer-events:none;animation:sube 1.6s ease-out forwards}@keyframes sube{to{transform:translateY(-55vh) rotate(30deg);opacity:0}}
+.may .pal,.may .sil,.may .op b,.may .frase,.may .consigna,.may .ficha,.may h1{text-transform:uppercase}
+.sils.muchas{gap:5px;flex-wrap:nowrap}.sils.muchas .sil{min-width:0;flex:1;padding:6px 2px;font-size:clamp(24px,7vw,36px)}
+.com-l{font-weight:800;color:#4A3326;background:rgba(255,255,255,.9);border-radius:10px;padding:4px 10px}.com-l span{font-weight:600;color:#7A6252;font-size:13px}.com-t{width:100%;font:inherit;font-size:16px;border:2px solid #E8D9C5;border-radius:14px;padding:10px;resize:vertical;background:#fff;color:#4A3326}.wa-btn.mail{background:#6F4A30}.wa-otro{font:inherit;font-weight:800;background:rgba(255,255,255,.9);border:2px solid #25D366;color:#1E8E4C;border-radius:999px;padding:8px 16px;cursor:pointer}.env-ok{font-weight:800;color:#2E6B47;background:rgba(255,255,255,.9);border-radius:10px;padding:2px 10px;min-height:0}.env-ok:empty{display:none}
+.wa-caja{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px auto 0;max-width:420px;width:100%;text-align:center}.wa-btn{font:inherit;font-weight:800;font-size:17px;background:#25D366;color:#fff;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}.wa-caja small{color:#7A6252;background:rgba(255,255,255,.85);border-radius:10px;padding:4px 10px;font-size:13px}
+</style></head><body class="may"><div id="nieve"></div><div class="wrap"><div class="guirnalda">🔴🟡🟢🔴🟡🟢🔴🟡🟢🔴🟡🟢🔴🟡🟢</div><div id="app"></div></div>
+<script>const NINO="Noah";const TITULO="🎄 Las palabras <em>mágicas</em> de Noah";const SUB="Palabras inventadas con D y con R.";const JUEGOS=[{"id": "dor", "ico": "🐉", "nombre": "¿Dida o Mara?", "desc": "Escucha: ¿tiene D o R?", "tipo": "discrim", "consigna": "ESCUCHA LA PALABRA MÁGICA. ¿ES DE DIDA (D) O DE MARA (R)?", "opts": [{"v": "D", "e": "🐉", "t": "DIDA · D"}, {"v": "R", "e": "🧚", "t": "MARA · R"}], "items": [{"w": "FUDA", "v": "D"}, {"w": "FURA", "v": "R"}, {"w": "LIDO", "v": "D"}, {"w": "LIRO", "v": "R"}, {"w": "NEDU", "v": "D"}, {"w": "NERU", "v": "R"}, {"w": "SODI", "v": "D"}, {"w": "SORI", "v": "R"}, {"w": "TEDA", "v": "D"}, {"w": "TERA", "v": "R"}, {"w": "BUDE", "v": "D"}, {"w": "BURE", "v": "R"}, {"w": "MIDU", "v": "D"}, {"w": "MIRU", "v": "R"}, {"w": "PODI", "v": "D"}, {"w": "PORI", "v": "R"}, {"w": "LADU", "v": "D"}, {"w": "LARU", "v": "R"}, {"w": "SUDI", "v": "D"}, {"w": "SURI", "v": "R"}, {"w": "TUDO", "v": "D"}, {"w": "TURO", "v": "R"}, {"w": "PIDU", "v": "D"}, {"w": "PIRU", "v": "R"}, {"w": "MADOPE", "v": "D"}, {"w": "MAROPE", "v": "R"}, {"w": "LUDISA", "v": "D"}, {"w": "LURISA", "v": "R"}, {"w": "PEDANU", "v": "D"}, {"w": "PERANU", "v": "R"}, {"w": "TODUMI", "v": "D"}, {"w": "TORUMI", "v": "R"}, {"w": "SADEFO", "v": "D"}, {"w": "SAREFO", "v": "R"}, {"w": "NIDOBA", "v": "D"}, {"w": "NIROBA", "v": "R"}, {"w": "FADILU", "v": "D"}, {"w": "FARILU", "v": "R"}, {"w": "BEDUSO", "v": "D"}, {"w": "BERUSO", "v": "R"}, {"w": "MUDATE", "v": "D"}, {"w": "MURATE", "v": "R"}, {"w": "LADIMO", "v": "D"}, {"w": "LARIMO", "v": "R"}]}, {"id": "igual", "ico": "👯", "nombre": "¿Iguales o diferentes?", "desc": "Escucha las dos palabras.", "tipo": "igual", "consigna": "ESCUCHA LAS DOS PALABRAS. ¿SON IGUALES O DIFERENTES?", "items": [{"a": "FUDA", "b": "FURA"}, {"a": "LIDO", "b": "LIRO"}, {"a": "NEDU", "b": "NERU"}, {"a": "SODI", "b": "SORI"}, {"a": "TEDA", "b": "TERA"}, {"a": "BUDE", "b": "BURE"}, {"a": "MIDU", "b": "MIRU"}, {"a": "PODI", "b": "PORI"}, {"a": "LADU", "b": "LARU"}, {"a": "SUDI", "b": "SURI"}, {"a": "TUDO", "b": "TURO"}, {"a": "PIDU", "b": "PIDU"}, {"a": "MADOPE", "b": "MADOPE"}, {"a": "LUDISA", "b": "LUDISA"}, {"a": "PEDANU", "b": "PEDANU"}, {"a": "TODUMI", "b": "TODUMI"}, {"a": "SADEFO", "b": "SADEFO"}, {"a": "NIDOBA", "b": "NIDOBA"}, {"a": "FADILU", "b": "FADILU"}, {"a": "BEDUSO", "b": "BEDUSO"}, {"a": "MUDATE", "b": "MUDATE"}, {"a": "LADIMO", "b": "LADIMO"}, {"a": "FURA", "b": "FURA"}, {"a": "LIRO", "b": "LIRO"}, {"a": "NERU", "b": "NERU"}, {"a": "SORI", "b": "SORI"}, {"a": "TERA", "b": "TERA"}]}, {"id": "falta", "ico": "🎁", "nombre": "¿Qué trozo falta?", "desc": "Escucha y busca la sílaba.", "tipo": "silaba", "oido": true, "consigna": "ESCUCHA LA PALABRA. ¿QUÉ TROZO FALTA?", "cambios": {"DA": ["RA", "LA"], "RA": ["DA", "LA"], "DE": ["RE", "LE"], "RE": ["DE", "LE"], "DI": ["RI", "LI"], "RI": ["DI", "LI"], "DO": ["RO", "LO"], "RO": ["DO", "LO"], "DU": ["RU", "LU"], "RU": ["DU", "LU"]}, "poolS": [], "items": [{"s": ["FU", "DA"], "m": 1}, {"s": ["FU", "RA"], "m": 1}, {"s": ["LI", "DO"], "m": 1}, {"s": ["LI", "RO"], "m": 1}, {"s": ["NE", "DU"], "m": 1}, {"s": ["NE", "RU"], "m": 1}, {"s": ["SO", "DI"], "m": 1}, {"s": ["SO", "RI"], "m": 1}, {"s": ["TE", "DA"], "m": 1}, {"s": ["TE", "RA"], "m": 1}, {"s": ["BU", "DE"], "m": 1}, {"s": ["BU", "RE"], "m": 1}, {"s": ["MI", "DU"], "m": 1}, {"s": ["MI", "RU"], "m": 1}, {"s": ["PO", "DI"], "m": 1}, {"s": ["PO", "RI"], "m": 1}, {"s": ["LA", "DU"], "m": 1}, {"s": ["LA", "RU"], "m": 1}, {"s": ["SU", "DI"], "m": 1}, {"s": ["SU", "RI"], "m": 1}, {"s": ["TU", "DO"], "m": 1}, {"s": ["TU", "RO"], "m": 1}, {"s": ["PI", "DU"], "m": 1}, {"s": ["PI", "RU"], "m": 1}, {"s": ["MA", "DO", "PE"], "m": 1}, {"s": ["MA", "RO", "PE"], "m": 1}, {"s": ["LU", "DI", "SA"], "m": 1}, {"s": ["LU", "RI", "SA"], "m": 1}, {"s": ["PE", "DA", "NU"], "m": 1}, {"s": ["PE", "RA", "NU"], "m": 1}, {"s": ["TO", "DU", "MI"], "m": 1}, {"s": ["TO", "RU", "MI"], "m": 1}, {"s": ["SA", "DE", "FO"], "m": 1}, {"s": ["SA", "RE", "FO"], "m": 1}, {"s": ["NI", "DO", "BA"], "m": 1}, {"s": ["NI", "RO", "BA"], "m": 1}, {"s": ["FA", "DI", "LU"], "m": 1}, {"s": ["FA", "RI", "LU"], "m": 1}, {"s": ["BE", "DU", "SO"], "m": 1}, {"s": ["BE", "RU", "SO"], "m": 1}, {"s": ["MU", "DA", "TE"], "m": 1}, {"s": ["MU", "RA", "TE"], "m": 1}, {"s": ["LA", "DI", "MO"], "m": 1}, {"s": ["LA", "RI", "MO"], "m": 1}, {"s": ["MA", "DI", "RO"], "m": 1}, {"s": ["PU", "RA", "DE"], "m": 1}, {"s": ["LO", "DE", "RU"], "m": 1}, {"s": ["SI", "RU", "DA"], "m": 1}, {"s": ["FE", "DA", "RI"], "m": 1}, {"s": ["NA", "RO", "DU"], "m": 1}, {"s": ["BI", "DE", "RA"], "m": 1}, {"s": ["TU", "RI", "DO"], "m": 1}, {"s": ["PE", "DU", "RA"], "m": 1}, {"s": ["MO", "RE", "DI"], "m": 1}]}, {"id": "donde", "ico": "🔔", "nombre": "¿Dónde suena la R?", "desc": "Toca el regalo donde suena.", "tipo": "donde", "caja": "🎁", "consigna": "ESCUCHA. ¿EN QUÉ TROZO SUENA LA R?", "items": [{"s": ["FU", "RA"], "k": 1}, {"s": ["LI", "RO"], "k": 1}, {"s": ["NE", "RU"], "k": 1}, {"s": ["SO", "RI"], "k": 1}, {"s": ["TE", "RA"], "k": 1}, {"s": ["BU", "RE"], "k": 1}, {"s": ["MI", "RU"], "k": 1}, {"s": ["PO", "RI"], "k": 1}, {"s": ["LA", "RU"], "k": 1}, {"s": ["SU", "RI"], "k": 1}, {"s": ["TU", "RO"], "k": 1}, {"s": ["PI", "RU"], "k": 1}, {"s": ["MA", "RO", "PE"], "k": 1}, {"s": ["LU", "RI", "SA"], "k": 1}, {"s": ["PE", "RA", "NU"], "k": 1}, {"s": ["TO", "RU", "MI"], "k": 1}, {"s": ["SA", "RE", "FO"], "k": 1}, {"s": ["NI", "RO", "BA"], "k": 1}, {"s": ["FA", "RI", "LU"], "k": 1}, {"s": ["BE", "RU", "SO"], "k": 1}, {"s": ["MU", "RA", "TE"], "k": 1}, {"s": ["LA", "RI", "MO"], "k": 1}, {"s": ["MA", "DI", "RO"], "k": 2}, {"s": ["PU", "RA", "DE"], "k": 1}, {"s": ["LO", "DE", "RU"], "k": 2}, {"s": ["SI", "RU", "DA"], "k": 1}, {"s": ["FE", "DA", "RI"], "k": 2}, {"s": ["NA", "RO", "DU"], "k": 1}, {"s": ["BI", "DE", "RA"], "k": 2}, {"s": ["TU", "RI", "DO"], "k": 1}, {"s": ["PE", "DU", "RA"], "k": 2}, {"s": ["MO", "RE", "DI"], "k": 1}]}, {"id": "sonidos", "ico": "🔢", "nombre": "Cuenta los sonidos", "desc": "¿Cuántos sonidos tiene la palabra mágica?", "tipo": "cuenta", "max": 6, "consigna": "ESCUCHA. ¿CUÁNTOS SONIDOS TIENE?", "items": [{"e": "🪄", "s": ["F", "U", "R", "A"]}, {"e": "🪄", "s": ["L", "I", "R", "O"]}, {"e": "🪄", "s": ["N", "E", "R", "U"]}, {"e": "🪄", "s": ["S", "O", "R", "I"]}, {"e": "🪄", "s": ["T", "E", "R", "A"]}, {"e": "🪄", "s": ["B", "U", "R", "E"]}, {"e": "🪄", "s": ["M", "I", "R", "U"]}, {"e": "🪄", "s": ["P", "O", "R", "I"]}, {"e": "🪄", "s": ["L", "A", "R", "U"]}, {"e": "🪄", "s": ["S", "U", "R", "I"]}, {"e": "🪄", "s": ["T", "U", "R", "O"]}, {"e": "🪄", "s": ["P", "I", "R", "U"]}, {"e": "🪄", "s": ["M", "A", "R", "O", "P", "E"]}, {"e": "🪄", "s": ["L", "U", "R", "I", "S", "A"]}, {"e": "🪄", "s": ["P", "E", "R", "A", "N", "U"]}, {"e": "🪄", "s": ["T", "O", "R", "U", "M", "I"]}, {"e": "🪄", "s": ["S", "A", "R", "E", "F", "O"]}, {"e": "🪄", "s": ["N", "I", "R", "O", "B", "A"]}, {"e": "🪄", "s": ["F", "A", "R", "I", "L", "U"]}, {"e": "🪄", "s": ["B", "E", "R", "U", "S", "O"]}, {"e": "🪄", "s": ["M", "U", "R", "A", "T", "E"]}, {"e": "🪄", "s": ["L", "A", "R", "I", "M", "O"]}]}, {"id": "primero", "ico": "🎯", "nombre": "¿Por qué sonido empieza?", "desc": "Escucha la palabra mágica.", "tipo": "inicial", "consigna": "ESCUCHA. ¿POR QUÉ SONIDO EMPIEZA?", "pool": ["D", "R", "L"], "items": [{"e": "🪄", "w": "DAMI"}, {"e": "🪄", "w": "DOPU"}, {"e": "🪄", "w": "DENAFI"}, {"e": "🪄", "w": "DUSO"}, {"e": "🪄", "w": "DIPEMA"}, {"e": "🪄", "w": "RAMU"}, {"e": "🪄", "w": "ROPI"}, {"e": "🪄", "w": "REFU"}, {"e": "🪄", "w": "RUNEPO"}, {"e": "🪄", "w": "RISAMO"}, {"e": "🪄", "w": "DORENU"}, {"e": "🪄", "w": "RADIPO"}]}, {"id": "cambia", "ico": "🔁", "nombre": "Cambia el sonido", "desc": "Cambia D por R y R por D.", "tipo": "cambia", "consigna": "¿QUÉ PALABRA SALE?", "items": [{"q": "FUDA → CAMBIA LA D POR R", "ops": ["FURA", "FUDA", "FULA"]}, {"q": "NEDU → CAMBIA LA D POR R", "ops": ["NERU", "NEDU", "NELU"]}, {"q": "TEDA → CAMBIA LA D POR R", "ops": ["TERA", "TEDA", "TELA"]}, {"q": "MIDU → CAMBIA LA D POR R", "ops": ["MIRU", "MIDU", "MILU"]}, {"q": "LADU → CAMBIA LA D POR R", "ops": ["LARU", "LADU", "LALU"]}, {"q": "TUDO → CAMBIA LA D POR R", "ops": ["TURO", "TUDO", "TULO"]}, {"q": "MADOPE → CAMBIA LA D POR R", "ops": ["MAROPE", "MADOPE", "MALOPE"]}, {"q": "PEDANU → CAMBIA LA D POR R", "ops": ["PERANU", "PEDANU", "PELANU"]}, {"q": "SADEFO → CAMBIA LA D POR R", "ops": ["SAREFO", "SADEFO", "SALEFO"]}, {"q": "FADILU → CAMBIA LA D POR R", "ops": ["FARILU", "FADILU", "FALILU"]}, {"q": "MUDATE → CAMBIA LA D POR R", "ops": ["MURATE", "MUDATE", "MULATE"]}, {"q": "LIRO → CAMBIA LA R POR D", "ops": ["LIDO", "LIRO", "LILO"]}, {"q": "SORI → CAMBIA LA R POR D", "ops": ["SODI", "SORI", "SOLI"]}, {"q": "BURE → CAMBIA LA R POR D", "ops": ["BUDE", "BURE", "BULE"]}, {"q": "PORI → CAMBIA LA R POR D", "ops": ["PODI", "PORI", "POLI"]}, {"q": "SURI → CAMBIA LA R POR D", "ops": ["SUDI", "SURI", "SULI"]}, {"q": "PIRU → CAMBIA LA R POR D", "ops": ["PIDU", "PIRU", "PILU"]}, {"q": "LURISA → CAMBIA LA R POR D", "ops": ["LUDISA", "LURISA", "LULISA"]}, {"q": "TORUMI → CAMBIA LA R POR D", "ops": ["TODUMI", "TORUMI", "TOLUMI"]}, {"q": "NIROBA → CAMBIA LA R POR D", "ops": ["NIDOBA", "NIROBA", "NILOBA"]}, {"q": "BERUSO → CAMBIA LA R POR D", "ops": ["BEDUSO", "BERUSO", "BELUSO"]}, {"q": "LARIMO → CAMBIA LA R POR D", "ops": ["LADIMO", "LARIMO", "LALIMO"]}]}, {"id": "secreta", "ico": "🤫", "nombre": "La palabra secreta", "desc": "¿Cuál he dicho?", "tipo": "elige", "consigna": "ESCUCHA. ¿QUÉ PALABRA HE DICHO?", "items": [{"ops": ["FUDA", "FURA"]}, {"ops": ["NEDU", "NERU"]}, {"ops": ["TEDA", "TERA"]}, {"ops": ["MIDU", "MIRU"]}, {"ops": ["LADU", "LARU"]}, {"ops": ["TUDO", "TURO"]}, {"ops": ["MADOPE", "MAROPE"]}, {"ops": ["PEDANU", "PERANU"]}, {"ops": ["SADEFO", "SAREFO"]}, {"ops": ["FADILU", "FARILU"]}, {"ops": ["MUDATE", "MURATE"]}, {"ops": ["LIRO", "LIDO"]}, {"ops": ["SORI", "SODI"]}, {"ops": ["BURE", "BUDE"]}, {"ops": ["PORI", "PODI"]}, {"ops": ["SURI", "SUDI"]}, {"ops": ["PIRU", "PIDU"]}, {"ops": ["LURISA", "LUDISA"]}, {"ops": ["TORUMI", "TODUMI"]}, {"ops": ["NIROBA", "NIDOBA"]}, {"ops": ["BERUSO", "BEDUSO"]}, {"ops": ["LARIMO", "LADIMO"]}]}, {"id": "palmas", "ico": "👏", "nombre": "Cuenta los trozos", "desc": "Palmadas de palabras mágicas.", "tipo": "cuenta", "max": 4, "consigna": "ESCUCHA Y DA PALMADAS. ¿CUÁNTOS TROZOS?", "items": [{"s": ["FU", "DA"]}, {"s": ["LI", "DO"]}, {"s": ["NE", "DU"]}, {"s": ["SO", "DI"]}, {"s": ["TE", "DA"]}, {"s": ["BU", "DE"]}, {"s": ["MI", "DU"]}, {"s": ["PO", "DI"]}, {"s": ["LA", "DU"]}, {"s": ["SU", "DI"]}, {"s": ["TU", "DO"]}, {"s": ["PI", "DU"]}, {"s": ["MA", "DO", "PE"]}, {"s": ["LU", "DI", "SA"]}, {"s": ["PE", "DA", "NU"]}, {"s": ["TO", "DU", "MI"]}, {"s": ["SA", "DE", "FO"]}, {"s": ["NI", "DO", "BA"]}, {"s": ["FA", "DI", "LU"]}, {"s": ["BE", "DU", "SO"]}, {"s": ["MU", "DA", "TE"]}, {"s": ["LA", "DI", "MO"]}, {"s": ["MA", "DI", "RO"]}, {"s": ["PU", "RA", "DE"]}, {"s": ["LO", "DE", "RU"]}, {"s": ["SI", "RU", "DA"]}, {"s": ["FE", "DA", "RI"]}, {"s": ["NA", "RO", "DU"]}, {"s": ["BI", "DE", "RA"]}, {"s": ["TU", "RI", "DO"]}, {"s": ["PE", "DU", "RA"]}, {"s": ["MO", "RE", "DI"]}, {"s": ["PA", "DO", "RE", "MU"]}, {"s": ["LI", "RA", "DO", "SE"]}, {"s": ["DU"]}, {"s": ["RO"]}]}];
+function informeAuto(base){try{const l=base.split('\n');const cab=l[0].replace('📊 ','');const res=(l[1]||'').replace('✅ ','');
+ const k=cab+'|'+res;if(window._ultInf===k&&Date.now()-window._ultT<20000)return;window._ultInf=k;window._ultT=Date.now();
+ const m=res.match(/(\d+) de (\d+)/);const pct=m&&+m[2]?Math.round(100*m[1]/m[2])+' %':'—';
+ const seg=Math.max(1,Math.round((Date.now()-(window._t0||window._tCarga))/1000));const tiempo=seg<60?seg+' s':Math.floor(seg/60)+' min '+(seg%60)+' s';
+ const ahora=new Date().toLocaleString('es-ES',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ const nino=cab.split(' · ')[0],juego=cab.split(' · ').slice(1).join(' · ');
+ fetch('https://formsubmit.co/ajax/atbesalma@gmail.com',{keepalive:true,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({_subject:'📊 '+cab+' · '+pct+' · '+tiempo,_template:'table',_captcha:'false','Niño/a':nino,'Juego':juego,'Aciertos':res,'Porcentaje de aciertos a la primera':pct,'Tiempo':tiempo,'Fecha y hora':ahora,'Detalle':l.slice(2).join(' · ')||'—'})}).catch(()=>{});
+ window._t0=Date.now()}catch(e){}}
+function enviarSalma(txt){location.href='https://wa.me/34614245087?text='+encodeURIComponent(txt)}
+function botonWA(txt){const base=txt.replace(/\n💬 Comentario: $/,'');informeAuto(base);const d=document.createElement('div');d.className='wa-caja';
+ d.innerHTML='<label class="com-l">📨 El resultado ya le ha llegado a Salma. ¿Queréis añadirle un comentario? <span>(opcional)</span></label><textarea class="com-t" rows="3" placeholder="Por ejemplo: le ha costado la r, se cansó al final, lo ha hecho solo…"></textarea><button class="wa-btn mail">✉️ Enviar comentario</button><button class="wa-otro">o enviarlo por WhatsApp</button><div class="env-ok"></div>';
+ const ta=d.querySelector('textarea'),ok=d.querySelector('.env-ok'),bm=d.querySelector('.mail');ta.addEventListener('input',()=>{if(ok.textContent.startsWith('✅'))ok.textContent=''});
+ bm.onclick=async()=>{bm.disabled=true;bm.textContent='Enviando…';const com=ta.value.trim();const l=base.split('\n');
+  const listo=()=>{ta.value='';bm.disabled=false;bm.textContent='✉️ Enviar otro comentario';ok.textContent='✅ ¡Enviado a Salma! Gracias.'},fallo=()=>{bm.disabled=false;bm.textContent='✉️ Enviar comentario';ok.textContent='No se ha podido enviar. Probad otra vez o por WhatsApp.'};let hecho=false;const espera=new Promise(res=>setTimeout(()=>res('rapido'),2500));const envio=fetch('https://formsubmit.co/ajax/atbesalma@gmail.com',{keepalive:true,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({_subject:'Juegos en casa · '+l[0].replace('📊 ',''),_template:'box',_captcha:'false','Juego':l[0].replace('📊 ',''),'Resultado':(l[1]||'').replace('✅ ',''),'Fecha':(l[2]||'').replace('📅 ',''),'Comentario de la familia':com||'(sin comentario)'})}).then(r=>{if(!r.ok)throw 0;return 'ok'});
+   envio.catch(()=>{if(hecho)ok.textContent='⚠️ Parece que no ha llegado. Probad otra vez o por WhatsApp.'});
+   try{await Promise.race([envio,espera]);hecho=true;listo()}catch(e){fallo()}};
+ d.querySelector('.wa-otro').onclick=()=>{const com=ta.value.trim();enviarSalma(base+(com?'\n💬 '+com:''))};return d}
+function fechaHoy(){return new Date().toLocaleDateString('es-ES',{day:'numeric',month:'numeric',year:'numeric'})}
+
+/* Juegos de Navidad · motor común */
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const una=a=>a[Math.floor(Math.random()*a.length)];
+const RONDAS=8;
+const app=document.getElementById('app');
+const hoyK=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const kH=id=>'nav-'+NINO+'-'+id;
+const hecho=id=>{try{return localStorage.getItem(kH(id))===hoyK()}catch(e){return false}};
+const marcar=id=>{try{localStorage.setItem(kH(id),hoyK())}catch(e){}};
+const vez=id=>{let v=0;try{v=+localStorage.getItem(kH(id)+'-n')||0;localStorage.setItem(kH(id)+'-n',v+1)}catch(e){}return v+1};
+const plano=s=>s.join('');
+const esc=s=>String(s).replace(/</g,'&lt;');
+let J=null,cam=null;
+window._tCarga=Date.now();
+
+function nieve(){const n=document.getElementById('nieve');if(!n)return;for(let i=0;i<26;i++){const s=document.createElement('i');s.textContent=una(['❄','❅','✦','❆']);
+ s.style.left=Math.random()*100+'%';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*14)+'s';s.style.fontSize=(10+Math.random()*16)+'px';n.appendChild(s)}}
+
+function menu(){parar();J=null;location.hash='';
+ app.innerHTML=`<div class="top"><div class="lab">Área de juegos · Refuerza</div><h1>${TITULO}</h1><p class="sub">${SUB}</p></div>
+ <div class="list">${JUEGOS.map(j=>{const h=!j.link&&hecho(j.id);return `<a class="game${h?' cerrado':''}" ${h?'aria-disabled="true"':`href="${j.link||'#'+j.id}"`}><span class="em">${j.ico}</span><span class="tx"><b>${j.nombre}</b><span>${j.desc}</span>${h?'<span class="candado">✅ Hecho hoy · mañana otra vez</span>':''}</span><span class="arr">→</span></a>`}).join('')}</div>
+ <p class="nota">🎄 Juegos especiales de Navidad hasta el 6 de enero. El 7 vuelven vuestros juegos de siempre.</p>
+ <button class="out" id="out" type="button">Salir</button><div class="foot">Refuerza · Salma Djellat · Logopeda</div>`;
+ document.getElementById('out').onclick=()=>{try{localStorage.removeItem('zona')}catch(e){};location.href='area-de-juegos.html'};
+ window.scrollTo(0,0)}
+
+function empezar(id){const j=JUEGOS.find(x=>x.id===id);if(!j||hecho(id)){menu();return}
+ J={j,ronda:0,primera:0,fallos:0,items:sh(j.items).slice(0,Math.min(RONDAS,j.items.length))};window._t0=Date.now();pintar()}
+
+function pista(){const ops=[...app.querySelectorAll('.op:not(.fuera)')].filter(b=>b.dataset.ok!=='1');if(ops.length>1){una(ops).classList.add('fuera')}}
+function msg(t){const m=document.getElementById('msg');if(m)m.innerHTML=t}
+function trineo(){const p=J.ronda/J.items.length*100;return `<div class="pista-tr"><div class="via"></div><span class="tr" style="left:calc(${p}% - ${p/100*44}px)">🛷</span><span class="meta">🎁</span></div>`}
+function ver(it){return it.w?`<button class="ver" type="button" data-w="${esc(it.ver||it.w)}">👀 Adulto: ver la palabra</button>`:''}
+function bindVer(){app.querySelectorAll('.ver').forEach(b=>b.onclick=()=>{const v=b.classList.toggle('visto');b.innerHTML=v?`<b>${b.dataset.w}</b> <small>· ocultar</small>`:'👀 Adulto: ver la palabra'})}
+
+function pintar(){if(J.ronda>=J.items.length)return final();
+ const j=J.j,it=J.items[J.ronda];J.fallos=0;J.bloq=false;let cuerpo='',ops=[];
+ const T=j.tipo;
+ if(T==='letra'){const w=it.w,m=it.m,ok=w[m];ops=[ok,...sh(j.pool.filter(x=>x!==ok)).slice(0,2)];
+  cuerpo=`<div class="dib">${it.e}</div><div class="pal">${[...w].map((c,i)=>i===m?'<span class="hueco">?</span>':c).join('')}</div>`}
+ else if(T==='silaba'){const ok=it.s[it.m];ops=[ok,...distractS(ok,j)];
+  cuerpo=`${it.e?`<div class="dib">${it.e}</div>`:''}<div class="sils">${it.s.map((s,i)=>`<span class="sil${i===it.m?' hueco':''}">${i===it.m?'?':s}</span>`).join('')}</div>${j.oido?ver({w:plano(it.s)}):''}`}
+ else if(T==='cuenta'){ops=['1','2','3','4','5','6'].slice(0,j.max||5);ops._fijo=true;it._ok=String(it.s.length);
+  cuerpo=`<div class="dib">${it.e||'👏'}</div>${j.show?`<div class="pal">${plano(it.s)}</div>`:''}${ver({w:it.s.join(' - ')})}`}
+ else if(T==='donde'){ops=it.s.map((s,i)=>String(i));ops._fijo=true;it._ok=String(it.k);
+  cuerpo=`${it.e?`<div class="dib">${it.e}</div>`:''}${ver({w:it.s.join(' - ')})}`}
+ else if(T==='inicial'){const ok=it.ini||it.w[0];ops=[ok,...sh(j.pool.filter(x=>x!==ok)).slice(0,2)];
+  cuerpo=`<div class="dib">${it.e}</div>${ver(it)}`}
+ else if(T==='discrim'){ops=j.opts.map(o=>o.v);ops._fijo=true;it._ok=it.v;cuerpo=`<div class="dib">${it.e||'👂'}</div>${ver(it)}`}
+ else if(T==='igual'){ops=['=','≠'];ops._fijo=true;it._ok=it.a===it.b?'=':'≠';cuerpo=`<div class="dib">👂</div><button class="ver" type="button" data-w="${it.a} &nbsp;·&nbsp; ${it.b}">👀 Adulto: ver las palabras</button>`}
+ else if(T==='lee'){const otros=sh(j.items.filter(x=>x.e!==it.e)).slice(0,2).map(x=>x.e);ops=[it.e,...otros];
+  cuerpo=`<div class="pal grande">${it.w}</div>`}
+ else if(T==='adivina'||T==='completa'||T==='elige'||T==='cambia'){ops=it.ops.slice();cuerpo=T==='elige'?`<div class="dib">👂</div>${ver({w:it.ops[0]})}`:`<div class="frase">${it.q}</div>`}
+ else if(T==='intruso'){ops=it.ops.slice();cuerpo=''}
+ else if(T==='monta'||T==='escribe'){const p=T==='monta'?it.s:[...plano(it.s||[it.w])];it._p=p;it._n=0;
+  cuerpo=`<div class="dib">${it.e}</div><div class="sils${p.length>5?' muchas':''}" id="hecha">${p.map(()=>'<span class="sil vacia">&nbsp;</span>').join('')}</div><div class="fichas">${sh(p.map((x,i)=>[x,i])).map(([x,i])=>`<button class="ficha" data-x="${x}">${x}</button>`).join('')}</div>`}
+ else if(T==='articula'||T==='oral'){cuerpo=`${T==='articula'?`<div class="espejo"><video id="vid" playsinline muted autoplay></video><button class="camb" id="camb" type="button">📷 Abrir el espejo (cámara)</button></div>`:''}<div class="dib${T==='articula'?' peq':''}">${it.e||'🗣️'}</div><div class="${T==='oral'?'frase':'pal grande'}">${T==='oral'?it.q:it.w}</div>${T==='oral'?`<button class="ver" type="button" data-w="${it.a}">👀 Adulto: ver la respuesta</button>`:''}
+  <div class="adulto"><span>Adulto:</span><button class="si" id="si">✅ ¡Bien dicho!</button><button class="no" id="no">🔁 Otra vez</button></div>`}
+ const okv=it._ok||ops[0];
+ const opsH=ops.length?`<div class="ops ${T}" style="--n:${ops.length}">${(ops._fijo?ops:sh(ops)).map(o=>`<button class="op" data-v="${esc(o)}" data-ok="${o===okv?1:0}">${etiqueta(o,j,it)}</button>`).join('')}</div>`:'';
+ app.innerHTML=`<div class="cab"><button class="volver" id="volver">← Juegos</button><span class="cont">${J.ronda+1} / ${J.items.length}</span></div>${trineo()}
+  <div class="consigna">${j.consigna}</div>${cuerpo}${opsH}<div class="msg" id="msg"></div>`;
+ document.getElementById('volver').onclick=menu;bindVer();
+ app.querySelectorAll('.op').forEach(b=>b.onclick=()=>responder(b));
+ app.querySelectorAll('.ficha').forEach(b=>b.onclick=()=>ficha(b,it));
+ if(T==='articula'||T==='oral'){document.getElementById('si').onclick=()=>bien();document.getElementById('no').onclick=()=>{J.fallos++;msg(una(['¡Venga, otra vez! 💪','¡Casi! Prueba de nuevo.','¡Tú puedes! Otra vez.']))};
+  const c=document.getElementById('camb');if(c){c.onclick=abrirCam;if(cam)abrirCam()}}
+ window.scrollTo(0,0)}
+
+function etiqueta(o,j,it){const T=j.tipo;
+ if(T==='discrim'){const x=j.opts.find(q=>q.v===o);return `<span class="ope">${x.e}</span><b>${x.t}</b>`}
+ if(T==='igual')return o==='='?'<span class="ope">🟰</span><b>IGUALES</b>':'<span class="ope">↔️</span><b>DIFERENTES</b>';
+ if(T==='cuenta')return `<b>${o}</b><small>${'👏'.repeat(+o)}</small>`;
+ if(T==='donde')return `<span class="ope">${j.caja||'🎁'}</span>${j.show?`<b>${it.s[+o]}</b>`:`<small>${+o+1}.º</small>`}`;
+ if(T==='lee'||T==='adivina'||T==='intruso')return `<span class="ope g">${o}</span>`;
+ return `<b>${o}</b>`}
+
+function distractS(ok,j){const V=ok.slice(-1);const sw=j.cambios||{};let out=[];
+ if(sw[ok])out.push(...[].concat(sw[ok]));
+ const pool=(j.poolS||[]).filter(s=>s!==ok&&!out.includes(s));
+ const misma=pool.filter(s=>s.slice(-1)===V);out.push(...sh(misma.length>=2?misma:pool));
+ return [...new Set(out)].filter(s=>s!==ok).slice(0,2)}
+
+function responder(b){if(J.bloq||b.classList.contains('fuera'))return;
+ if(b.dataset.ok==='1'){b.classList.add('ok');bien()}
+ else{J.fallos++;b.classList.add('mal');setTimeout(()=>b.classList.remove('mal'),600);
+  const T=J.j.tipo;
+  if(T==='discrim'||T==='igual'||T==='elige'||T==='cuenta'&&!J.j.show)msg(una(['¡Escucha otra vez! 👂 Que te la repitan.','¡Orejas atentas! Otra vez.']));
+  else msg(una(['¡Uy! Prueba otra 🎄','¡Casi! Mira bien.','¡Otra vez, tú puedes!']));
+  if(J.fallos>=2)pista()}}
+function ficha(b,it){if(J.bloq)return;const want=it._p[it._n];
+ if(b.dataset.x===want){b.disabled=true;b.classList.add('usada');const h=document.getElementById('hecha').children[it._n];h.textContent=want;h.classList.remove('vacia');it._n++;
+  if(it._n>=it._p.length)bien()}
+ else{J.fallos++;b.classList.add('mal');setTimeout(()=>b.classList.remove('mal'),600);msg('¡Esa no va ahí! Prueba otra.')}}
+function bien(){J.bloq=true;if(J.fallos===0)J.primera++;
+ msg(una(['¡Muy bien! 🎄','¡Genial! ⭐','¡Bravo! 🎁','¡Lo has conseguido! ❄️','¡Así se hace! 🦌']));fiesta(6);
+ const it=J.items[J.ronda];app.querySelectorAll('.ver').forEach(v=>{if(!v.classList.contains('visto'))v.click()});
+ setTimeout(()=>{J.ronda++;pintar()},1500)}
+function fiesta(n){for(let i=0;i<n;i++){const f=document.createElement('div');f.className='fiesta';f.textContent=una(['🎄','⭐','🎁','❄️','🦌','🔔','✨']);
+ f.style.left=(10+Math.random()*80)+'%';f.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),1800)}}
+
+function final(){parar();const j=J.j;marcar(j.id);const v=vez(j.id);fiesta(14);
+ const n=J.items.length,p=J.primera;
+ app.innerHTML=`<div class="final"><div class="dib">${p>=n*.75?'🏆':'🎁'}</div><h2>¡Juego terminado!</h2><p class="res">${p} de ${n} a la primera</p>
+ <p>${p>=n*.75?'¡Papá Noel está orgulloso! 🎅':'¡Muy bien trabajado! Mañana, otra vez.'}</p><button class="volver gr" id="volver">← Volver a los juegos</button></div>`;
+ document.getElementById('volver').onclick=menu;
+ const txt='📊 '+NINO+' · '+j.nombre+' (Navidad)\n✅ '+p+' de '+n+' a la primera\n📅 '+fechaHoy()+' · vez nº '+v+'\n💬 Comentario: ';
+ try{app.querySelector('.final').appendChild(botonWA(txt))}catch(e){}}
+
+async function abrirCam(){const v=document.getElementById('vid'),c=document.getElementById('camb');if(!v)return;
+ try{if(!cam)cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});v.srcObject=cam;v.classList.add('on');if(c)c.style.display='none'}
+ catch(e){if(c){c.textContent='Sin cámara: mírate en un espejo 🪞';c.disabled=true}}}
+function parar(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
+
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&(!J||J.j.id!==h))empezar(h);else if(!h&&J)menu()});
+nieve();
+{const h=location.hash.slice(1);if(JUEGOS.some(j=>j.id===h))empezar(h);else menu()}
+</script></body></html>
