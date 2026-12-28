@@ -58,35 +58,48 @@
     </div>
   </div>
 </section>
-<section class="soft">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Por qué elegirnos</p><h2>Lo que nos hace diferentes</h2></div>
-    <div class="forma-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
-      <div class="forma-it"><div><h3>Logopedas colegiadas</h3><p>Profesionales tituladas y colegiadas, con formación en neurorrehabilitación y en patologías infantojuveniles.</p></div></div>
-      <div class="forma-it"><div><h3>En vuestra casa o en el cole</h3><p>Sin desplazamientos: trabajamos en su entorno, con sus cosas, donde mejor se generaliza lo aprendido.</p></div></div>
-      <div class="forma-it"><div><h3>Material hecho a su medida</h3><p>Nada de fichas genéricas: preparamos el material para sus dificultades y sus gustos.</p></div></div>
-      <div class="forma-it"><div><h3>Familia, colegio y logopeda a una</h3><p>Pautas para casa, contacto directo con tutores y orientación, y reuniones cuando hace falta.</p></div></div>
-      <div class="forma-it"><div><h3>Refuerzo en casa con juegos</h3><p>Cada niño tiene su propia área de juegos online, y nosotras vemos cómo le va cada vez que juega.</p></div></div>
-      <div class="forma-it"><div><h3>Seguimiento por escrito</h3><p>Valoración inicial, cuaderno de registro e informes de evolución, siempre entregados a la familia.</p></div></div>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap about" style="grid-template-columns:1fr">
-    <div class="prose">
-      <p class="eyebrow">Dirección</p>
-      <h2 style="margin:6px 0 14px">Salma Djellat Benmekki</h2>
-      <p>Refuerza está dirigido por Salma Djellat, logopeda colegiada, graduada en Logopedia por la Universidad Complutense de Madrid y especializada en <strong>neurorrehabilitación</strong>, con formación en el abordaje integral de las patologías infantojuveniles. Actualmente cursa también el Grado en Psicología en la UOC.</p>
-      <p>Se encarga de las valoraciones, de diseñar cada plan de intervención y el material, y de coordinar al equipo para que cada familia reciba el mismo cuidado.</p>
-      <div class="cred">
-        <span class="pill">N.º de colegiada <b>28/2229</b></span>
-        <span class="pill">Graduada en Logopedia · UCM</span>
-        <img src="logo-colegio-logopedas.png" alt="Colegio Profesional de Logopedas de la Comunidad de Madrid" width="240" height="72">
-      </div>
-      <p style="margin-top:22px"><a class="btn ghost btn-li" href="https://www.linkedin.com/in/salmadjellat" target="_blank" rel="noopener">Ver su perfil de LinkedIn</a></p>
-    </div>
-  </div>
-</section>
+<style>
+.pq{background:linear-gradient(180deg,#F8EEE6 0%,#FBF6EF 100%);padding:90px 0;position:relative;overflow:hidden}
+.pq:before{content:'';position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;background:#F3D9E2;opacity:.55}
+.pq .wrap{position:relative}
+.pq-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.pq-head h2{font-size:clamp(34px,4.4vw,50px);line-height:1.08;margin:6px 0 0}.pq-head h2 em{color:#C4778D}
+.pq-head p{font-size:18px;color:var(--ink-soft);margin:0}
+.pq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pq-card{position:relative;background:#fff;border-radius:22px;padding:30px 26px 28px;box-shadow:0 14px 40px rgba(91,58,38,.08);border:1px solid #F0E4D8;transition:transform .2s}
+.pq-card:hover{transform:translateY(-4px)}
+.pq-card:nth-child(even){background:#FFF9F6}
+.pq-num{position:absolute;right:22px;top:16px;font-family:var(--serif);font-size:44px;color:#F1DCE3;line-height:1}
+.pq-ico{width:56px;height:56px;border-radius:16px;background:#F6E4E9;color:#9C4767;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.pq-card:nth-child(even) .pq-ico{background:#F3E6D6;color:#6F4A30}
+.pq-ico svg{width:28px;height:28px}
+.pq-card h3{font-size:21px;margin:0 0 8px;color:var(--ink)}.pq-card p{margin:0;color:var(--ink-soft);line-height:1.55}
+.dir{padding:90px 0}
+.dir-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.dir-foto{position:relative}
+.dir-foto:before{content:'';position:absolute;inset:22px -22px -22px 22px;border-radius:28px;background:#EFC9D5}
+.dir-foto img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 20px 50px rgba(91,58,38,.18)}
+.dir-badge{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 12px 30px rgba(91,58,38,.15);font-size:14px;color:var(--ink-soft)}
+.dir-badge b{display:block;font-size:20px;color:var(--ink);font-family:var(--serif)}
+.dir h2{font-size:clamp(34px,4.2vw,48px);margin:6px 0 4px}.dir .rol{color:#C4778D;font-family:var(--serif);font-style:italic;font-size:22px;margin:0 0 22px}
+.dir blockquote{margin:0 0 22px;padding:18px 24px;border-left:4px solid #E7A6BC;background:#FBF1F4;border-radius:0 16px 16px 0;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--ink);line-height:1.45}
+.dir p{font-size:17px;line-height:1.65}
+.dir-hitos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.dir-hito{background:#F8EEE6;border-radius:16px;padding:14px 16px;font-size:14px;color:var(--ink-soft)}.dir-hito b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+@media(max-width:860px){.pq-head,.dir-grid{grid-template-columns:1fr}.pq-grid{grid-template-columns:1fr}.dir-hitos{grid-template-columns:1fr}.dir-foto{max-width:380px;margin:0 auto}}
+</style><section class="pq"><div class="wrap">
+<div class="pq-head"><div><p class="eyebrow">Por qué elegirnos</p><h2>Lo que nos hace <em>diferentes</em></h2></div>
+<p>No somos una consulta más: cada plan se diseña para un niño o una persona concreta, y lo trabajamos junto a quienes están a su lado cada día.</p></div>
+<div class="pq-grid"><div class="pq-card"><span class="pq-num">01</span><span class="pq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span><h3>Logopedas colegiadas y especializadas</h3><p>Tituladas, colegiadas y formadas en neurorrehabilitación y en patologías infantojuveniles.</p></div><div class="pq-card"><span class="pq-num">02</span><span class="pq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>En vuestra casa o en el cole</h3><p>Trabajamos en su entorno, con sus cosas. Es donde mejor se generaliza lo aprendido.</p></div><div class="pq-card"><span class="pq-num">03</span><span class="pq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span><h3>Material hecho a su medida</h3><p>Nada de fichas genéricas: lo preparamos para sus dificultades y sus gustos.</p></div><div class="pq-card"><span class="pq-num">04</span><span class="pq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11c-2 1-3 3-2 5l2 3h10l2-3c1-2 0-4-2-5"/><circle cx="12" cy="7" r="3"/></svg></span><h3>Familia, cole y logopeda a una</h3><p>Pautas para casa, contacto directo con tutores y orientación, y reuniones cuando hace falta.</p></div><div class="pq-card"><span class="pq-num">05</span><span class="pq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="17.5" cy="13.5" r="1"/></svg></span><h3>Refuerzo en casa jugando</h3><p>Cada niño tiene su propia área de juegos online, y vemos cómo le va cada vez que juega.</p></div><div class="pq-card"><span class="pq-num">06</span><span class="pq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M8 13l3 3 5-6"/></svg></span><h3>Seguimiento por escrito</h3><p>Valoración inicial, cuaderno de registro e informes de evolución, siempre para la familia.</p></div></div></div></section>
+<section class="dir"><div class="wrap dir-grid">
+<div class="dir-foto"><img src="foto-salma-movil.webp" alt="Salma Djellat, directora de Refuerza" width="720" height="900" loading="lazy"><div class="dir-badge"><b>N.º 28/2229</b>Colegio de Logopedas de Madrid</div></div>
+<div><p class="eyebrow">Dirección</p><h2>Salma Djellat Benmekki</h2><p class="rol">Directora y logopeda</p>
+<blockquote>«Cada niño necesita un plan pensado para él, y una familia y un colegio que remen en la misma dirección.»</blockquote>
+<p>Graduada en Logopedia por la Universidad Complutense de Madrid y especializada en <strong>neurorrehabilitación</strong>, con formación en el abordaje integral de las patologías infantojuveniles. Actualmente cursa también el Grado en Psicología en la UOC.</p>
+<p>Se encarga de las valoraciones, diseña cada plan de intervención y el material, y coordina al equipo para que cada familia reciba el mismo cuidado.</p>
+<div class="dir-hitos"><div class="dir-hito"><b>Logopedia · UCM</b>Graduada</div><div class="dir-hito"><b>Neurorrehabilitación</b>Infantil y adultos</div><div class="dir-hito"><b>4 idiomas</b>Castellano, árabe, inglés y francés</div></div>
+<div class="cred"><img src="logo-colegio-logopedas.png" alt="Colegio Profesional de Logopedas de la Comunidad de Madrid" width="240" height="72"><a class="btn ghost btn-li" href="https://www.linkedin.com/in/salmadjellat" target="_blank" rel="noopener" style="margin-left:14px">Ver su LinkedIn</a></div>
+</div></div></section>
 <section class="forma">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Nuestra forma de trabajar</p><h2>Lo que tiene cada niño con nosotros</h2></div>
@@ -106,7 +119,7 @@
       <div class="card"><h3>Sur y sureste de la Comunidad</h3><div class="chips"><span>Getafe</span><span>Leganés</span><span>Fuenlabrada</span><span>Alcorcón</span><span>Móstoles</span><span>Parla</span><span>Pinto</span><span>Valdemoro</span><span>Ciempozuelos</span><span>Aranjuez</span><span>Arganda del Rey</span><span>Rivas Vaciamadrid</span></div></div>
       <div class="card"><h3>Madrid capital · centro y sur</h3><div class="chips"><span>Centro</span><span>Arganzuela</span><span>Retiro</span><span>Carabanchel</span><span>Latina</span><span>Usera</span><span>Villaverde</span><span>Vallecas</span><span>Moratalaz</span></div></div>
     </div>
-    <p style="margin-top:22px;color:var(--ink-soft)"><b style="color:var(--ink)">Horario:</b> lunes a viernes, de 16:00 a 20:00 h. Con adultos, a domicilio en las mismas zonas y también online.</p>
+    <p style="margin-top:22px;color:var(--ink-soft)"><b style="color:var(--ink)">Horario:</b> lunes a viernes, de 15:00 a 20:00 h. Con adultos, a domicilio en las mismas zonas y también online.</p>
   </div>
 </section>
 <section class="cta">
@@ -123,7 +136,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html"><img src="logo-manos-crema.png" alt="" style="height:54px;width:auto"><span class="brand-name" style="font-family:LoraLogo,Georgia,serif;font-size:26px">Refuerza <b style="font-weight:400;font-size:15px;letter-spacing:.25em;text-transform:uppercase">logopedia</b></span></a>
-        <p>Logopeda colegiada n.º 28/2229. Logopedia infantil y para adultos a domicilio en Madrid y el sur de la Comunidad de Madrid, y neurorrehabilitación también online.</p>
+        <p>Logopedas colegiadas y especializadas. Logopedia infantil y para adultos a domicilio en Madrid y el sur de la Comunidad de Madrid, y neurorrehabilitación también online.</p>
         <div class="colegio"><a href="https://www.consejologopedas.es/censo-de-colegiados" target="_blank" rel="noopener" title="Censo oficial de colegiados (busca «Djellat»)"><img src="logo-colegio-logopedas.png" alt="Colegio Profesional de Logopedas de la Comunidad de Madrid" width="240" height="72"></a><p style="margin:8px 0 0;font-size:13px"><a href="https://www.consejologopedas.es/censo-de-colegiados" target="_blank" rel="noopener" style="color:inherit">✓ Colegiada n.º 28/2229 · compruébalo en el censo oficial de colegiados →</a></p></div>
       </div>
       <div class="foot-col"><h4>Contacto</h4><ul>
@@ -133,7 +146,7 @@
         <li><a href="https://www.linkedin.com/in/salmadjellat" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul></div>
       <div class="foot-col"><h4>La web</h4><ul><li><a href="sobre-mi.html">Quiénes somos</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="colegios.html">Colegios</a></li><li><a href="senales.html">Blog</a></li><li><a href="preguntas.html">Preguntas</a></li><li><a href="primera-valoracion.html">Primera valoración</a></li><li><a href="logopeda-pinto.html">Logopeda en Pinto</a></li><li><a href="test-desarrollo-lenguaje.html">Test: ¿debería preocuparme?</a></li><li><a href="area-de-juegos.html">Área de juegos<span class="nav-or" aria-hidden="true">|</span>Refuerza</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
-      <div class="foot-col"><h4>Horario</h4><ul><li>Lunes a viernes</li><li>16:00 – 20:00 h</li><li>A domicilio y online</li></ul></div>
+      <div class="foot-col"><h4>Horario</h4><ul><li>Lunes a viernes</li><li>15:00 – 20:00 h</li><li>A domicilio y online</li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Refuerza Logopedia</span>
